@@ -155,7 +155,7 @@ export default function CertificationsPage() {
         <div className="mt-10 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
           {/* Search Bar */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -tranzinc-y-1/2" />
+            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}

@@ -87,14 +87,14 @@ export default function ProjectImageCarousel({
           <button
             onClick={handlePrev}
             aria-label="Previous screenshot"
-            className="absolute left-2 top-1/2 -tranzinc-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md cursor-pointer hover:scale-110"
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md cursor-pointer hover:scale-110"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={handleNext}
             aria-label="Next screenshot"
-            className="absolute right-2 top-1/2 -tranzinc-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md cursor-pointer hover:scale-110"
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all backdrop-blur-md cursor-pointer hover:scale-110"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -103,7 +103,7 @@ export default function ProjectImageCarousel({
 
       {/* Dot Indicators */}
       {hasMultiple && (
-        <div className="absolute bottom-3 left-1/2 -tranzinc-x-1/2 z-10 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/45 backdrop-blur-md">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2 py-1 rounded-full bg-black/45 backdrop-blur-md">
           {allImages.map((_, idx) => (
             <button
               key={idx}

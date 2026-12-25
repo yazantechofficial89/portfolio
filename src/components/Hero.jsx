@@ -95,7 +95,7 @@ export default function Hero() {
             >
               <Link
                 to="/projects"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 border border-purple-200/35 shadow-[0_0_28px_rgba(168,85,247,0.4)] hover:shadow-[0_0_38px_rgba(168,85,247,0.65)] hover:-tranzinc-y-0.5 active:tranzinc-y-0 transition-all text-sm"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 border border-purple-200/35 shadow-[0_0_28px_rgba(168,85,247,0.4)] hover:shadow-[0_0_38px_rgba(168,85,247,0.65)] hover:-translate-y-0.5 active:translate-y-0 transition-all text-sm"
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-4 h-4" />

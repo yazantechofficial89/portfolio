@@ -16,7 +16,7 @@ export default function FloatingWhatsApp() {
       {/* Tooltip on hover - Liquid Glass */}
       <div
         className={`hidden sm:flex items-center px-3.5 py-1.5 rounded-xl liquid-glass text-white text-xs font-mono font-medium shadow-2xl transition-all duration-300 pointer-events-none backdrop-blur-xl ${
-          hovered ? 'opacity-100 tranzinc-x-0' : 'opacity-0 tranzinc-x-3'
+          hovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-3'
         }`}
       >
         <span className="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-ping" />

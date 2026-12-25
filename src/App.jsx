@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -29,35 +29,15 @@ function RouteLoader() {
 }
 
 export default function App() {
-  const [snowEnabled, setSnowEnabled] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e) => {
-      if (e.matches) setSnowEnabled(false);
-    };
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-
   return (
     <BrowserRouter>
       <ScrollToTop />
       <VisitorTracker />
       <div className="min-h-screen bg-[#05030a] text-zinc-100 selection:bg-purple-500/35 selection:text-purple-100 flex flex-col justify-between relative overflow-hidden">
-        {/* Arctic Night Aurora & Multi-Layer 2D Snowfall */}
-        <Snowfall enabled={snowEnabled} />
+        {/* Continuous Midnight Violet Aurora & 2D Snowfall */}
+        <Snowfall />
 
-        <Navbar
-          snowEnabled={snowEnabled}
-          onToggleSnow={() => setSnowEnabled((prev) => !prev)}
-        />
+        <Navbar />
         <main className="flex-1 relative z-10">
           <Suspense fallback={<RouteLoader />}>
             <Routes>

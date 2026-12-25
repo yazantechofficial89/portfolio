@@ -106,7 +106,7 @@ export default function ProjectsPage() {
         <div className="mt-12 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
           {/* Search Input - Frost Glass */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -tranzinc-y-1/2" />
+            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
@@ -327,7 +327,7 @@ export default function ProjectsPage() {
                               index: activeIndex === 0 ? modalImages.length - 1 : activeIndex - 1,
                             })
                           }
-                          className="absolute left-6 top-1/2 -tranzinc-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
+                          className="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
@@ -338,7 +338,7 @@ export default function ProjectsPage() {
                               index: activeIndex === modalImages.length - 1 ? 0 : activeIndex + 1,
                             })
                           }
-                          className="absolute right-6 top-1/2 -tranzinc-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
+                          className="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </button>

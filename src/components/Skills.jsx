@@ -150,7 +150,7 @@ export default function Skills() {
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full liquid-pill hover:bg-purple-500/15 text-purple-200 hover:text-white border-purple-300/30 hover:border-purple-300/60 text-xs sm:text-sm font-medium transition-all shadow-lg hover:shadow-[0_0_25px_rgba(168,85,247,0.3)] group"
           >
             <span>Explore Complete MERN Stack &amp; Architecture</span>
-            <ArrowRight className="w-4 h-4 text-purple-400 group-hover:tranzinc-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 text-purple-400 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
       </div>
