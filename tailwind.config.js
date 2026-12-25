@@ -9,25 +9,25 @@ export default {
     extend: {
       colors: {
         winter: {
-          ice: '#38bdf8',
-          frost: '#7dd3fc',
-          aurora: '#2dd4bf',
+          violet: '#a855f7',
+          lavender: '#c084fc',
           indigo: '#818cf8',
-          snow: '#f0f9ff',
-          midnight: '#040a14',
-          surface: '#091526',
+          frost: '#e9d5ff',
+          snow: '#f8fafc',
+          midnight: '#05030a',
+          surface: '#0c0818',
         },
         primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+          50: '#faf5ff',
+          100: '#f3e8ff',
+          200: '#e9d5ff',
+          300: '#d8b4fe',
+          400: '#c084fc',
+          500: '#a855f7',
+          600: '#9333ea',
+          700: '#7e22ce',
+          800: '#6b21a8',
+          900: '#581c87',
         }
       },
       fontFamily: {
@@ -48,8 +48,8 @@ export default {
           '50%': { transform: 'translateY(-10px)' },
         },
         'frost-pulse': {
-          '0%, 100%': { filter: 'drop-shadow(0 0 16px rgba(56, 189, 248, 0.6))' },
-          '50%': { filter: 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.3))' },
+          '0%, 100%': { filter: 'drop-shadow(0 0 16px rgba(168, 85, 247, 0.55))' },
+          '50%': { filter: 'drop-shadow(0 0 6px rgba(168, 85, 247, 0.25))' },
         }
       }
     },

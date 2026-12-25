@@ -4,13 +4,13 @@
 
 :root {
   color-scheme: dark;
-  --winter-midnight: #040a14;
-  --winter-surface: #091526;
-  --winter-ice: #38bdf8;
-  --winter-frost: #7dd3fc;
-  --winter-aurora: #2dd4bf;
-  --scrollbar-track: #040a14;
-  --scrollbar-thumb: #1e3a5f;
+  --winter-midnight: #05030a;
+  --winter-surface: #0c0818;
+  --winter-violet: #a855f7;
+  --winter-lavender: #c084fc;
+  --winter-indigo: #818cf8;
+  --scrollbar-track: #05030a;
+  --scrollbar-thumb: #3b1d63;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
@@ -18,7 +18,7 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    accent-color: var(--winter-ice);
+    accent-color: var(--winter-violet);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -28,12 +28,12 @@
   }
 
   body {
-    @apply bg-[#040a14] text-slate-100 antialiased selection:bg-sky-400/35 selection:text-sky-50 overflow-x-hidden;
-    background-color: #040a14;
+    @apply bg-[#05030a] text-zinc-100 antialiased selection:bg-purple-500/35 selection:text-purple-100 overflow-x-hidden;
+    background-color: #05030a;
     background-image:
-      radial-gradient(ellipse 85% 50% at 75% -10%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
-      radial-gradient(ellipse 65% 45% at 15% 85%, rgba(45, 212, 191, 0.09) 0%, transparent 60%),
-      radial-gradient(ellipse 55% 35% at 50% 35%, rgba(129, 140, 248, 0.06) 0%, transparent 55%);
+      radial-gradient(ellipse 85% 50% at 75% -10%, rgba(168, 85, 247, 0.14) 0%, transparent 62%),
+      radial-gradient(ellipse 65% 45% at 15% 85%, rgba(99, 102, 241, 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 35% at 50% 35%, rgba(226, 232, 240, 0.03) 0%, transparent 55%);
     background-attachment: fixed;
   }
 }
@@ -50,40 +50,40 @@
   ::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
     border-radius: 9999px;
-    border: 1px solid rgba(125, 211, 252, 0.35);
+    border: 1px solid rgba(192, 132, 252, 0.35);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #38bdf8;
+    background: #a855f7;
   }
 }
 
 /* =========================================================
-   Winter Frost Glassmorphism (Arctic Midnight Edition)
+   Midnight Violet & Ice Frost Glassmorphism
    ========================================================= */
 
-/* Primary Frosted Ice Glass Container */
+/* Primary Frosted Obsidian Glass Container */
 .liquid-glass {
-  background: linear-gradient(180deg, rgba(186, 230, 253, 0.06) 0%, rgba(56, 189, 248, 0.02) 100%), rgba(9, 21, 38, 0.82);
+  background: linear-gradient(180deg, rgba(243, 232, 255, 0.055) 0%, rgba(168, 85, 247, 0.02) 100%), rgba(12, 8, 24, 0.84);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(125, 211, 252, 0.18);
-  box-shadow: inset 0 1px 1px 0 rgba(224, 242, 254, 0.16), 0 12px 32px -6px rgba(2, 6, 23, 0.88), 0 0 24px -10px rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  box-shadow: inset 0 1px 1px 0 rgba(248, 250, 252, 0.14), 0 12px 32px -6px rgba(2, 1, 8, 0.9), 0 0 24px -10px rgba(168, 85, 247, 0.18);
 }
 
-/* Interactive Frosted Glass Card with Glacier Ice Glow */
+/* Interactive Frosted Card with Midnight Violet & Ice Glow */
 .liquid-glass-interactive {
-  background: linear-gradient(180deg, rgba(186, 230, 253, 0.05) 0%, rgba(45, 212, 191, 0.015) 100%), rgba(9, 21, 38, 0.78);
+  background: linear-gradient(180deg, rgba(243, 232, 255, 0.045) 0%, rgba(129, 140, 248, 0.015) 100%), rgba(12, 8, 24, 0.8);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(125, 211, 252, 0.16);
-  box-shadow: inset 0 1px 1px 0 rgba(224, 242, 254, 0.12), 0 10px 26px -6px rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(192, 132, 252, 0.17);
+  box-shadow: inset 0 1px 1px 0 rgba(248, 250, 252, 0.11), 0 10px 26px -6px rgba(2, 1, 8, 0.85);
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
 }
 
 .liquid-glass-interactive:hover {
-  background: linear-gradient(180deg, rgba(125, 211, 252, 0.11) 0%, rgba(45, 212, 191, 0.05) 100%), rgba(13, 30, 54, 0.92);
-  border-color: rgba(125, 211, 252, 0.48);
-  box-shadow: inset 0 1px 1px 0 rgba(240, 249, 255, 0.24), 0 16px 38px -8px rgba(2, 6, 23, 0.92), 0 0 28px rgba(56, 189, 248, 0.22);
+  background: linear-gradient(180deg, rgba(192, 132, 252, 0.11) 0%, rgba(129, 140, 248, 0.05) 100%), rgba(19, 12, 36, 0.93);
+  border-color: rgba(192, 132, 252, 0.48);
+  box-shadow: inset 0 1px 1px 0 rgba(250, 245, 255, 0.22), 0 16px 38px -8px rgba(2, 1, 8, 0.94), 0 0 28px rgba(168, 85, 247, 0.24);
   transform: translateY(-2px);
 }
 
@@ -93,14 +93,14 @@
   }
 }
 
-/* Frosted Ice Pill / Badge */
+/* Frosted Lavender Pill / Badge */
 .liquid-pill {
-  background: rgba(56, 189, 248, 0.09);
+  background: rgba(168, 85, 247, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  box-shadow: inset 0 1px 0 0 rgba(240, 249, 255, 0.14), 0 0 14px rgba(56, 189, 248, 0.1);
-  color: #e0f2fe;
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  box-shadow: inset 0 1px 0 0 rgba(248, 250, 252, 0.12), 0 0 14px rgba(168, 85, 247, 0.12);
+  color: #f3e8ff;
 }
 
 /* Specular Top Sheen (Ice Crystal Highlight) */
@@ -115,38 +115,38 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.55) 35%, rgba(45, 212, 191, 0.45) 65%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(233, 213, 255, 0.5) 35%, rgba(165, 180, 252, 0.45) 65%, transparent 100%);
   pointer-events: none;
 }
 
-/* Winter Frost Headings: Snow White -> Glacial Ice -> Sky Cyan -> Aurora Indigo */
+/* Midnight Violet & Frost Headings: Snow White -> Soft Frost -> Lavender -> Indigo */
 .text-gradient,
 .text-silver-gradient {
-  background: linear-gradient(135deg, #ffffff 12%, #bae6fd 42%, #38bdf8 72%, #818cf8 100%);
+  background: linear-gradient(135deg, #ffffff 15%, #f3e8ff 42%, #c084fc 72%, #818cf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Signature Winter Aurora Title Gradient */
+/* Signature Midnight Violet Aurora Title Gradient */
 .text-liquid-gradient,
 .text-winter-gradient {
-  background: linear-gradient(135deg, #7dd3fc 0%, #38bdf8 45%, #2dd4bf 100%);
+  background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 45%, #818cf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Winter Frost Action Button */
+/* Midnight Violet Frost Button */
 .winter-btn {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 45%, #2dd4bf 100%);
+  background: linear-gradient(135deg, #9333ea 0%, #7c3aed 50%, #6366f1 100%);
   color: #ffffff;
   font-weight: 600;
-  border: 1px solid rgba(186, 230, 253, 0.35);
-  box-shadow: 0 0 24px rgba(56, 189, 248, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(233, 213, 255, 0.3);
+  box-shadow: 0 0 24px rgba(168, 85, 247, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 .winter-btn:hover {
-  box-shadow: 0 0 36px rgba(56, 189, 248, 0.6), 0 0 18px rgba(45, 212, 191, 0.35);
+  box-shadow: 0 0 36px rgba(168, 85, 247, 0.62), 0 0 18px rgba(129, 140, 248, 0.38);
   transform: translateY(-2px);
 }
 

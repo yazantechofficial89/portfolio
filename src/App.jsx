@@ -23,7 +23,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 function RouteLoader() {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <div className="w-8 h-8 border-2 border-sky-400/35 border-t-sky-400 rounded-full animate-spin" />
+      <div className="w-8 h-8 border-2 border-purple-400/35 border-t-purple-400 rounded-full animate-spin" />
     </div>
   );
 }
@@ -50,7 +50,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollToTop />
       <VisitorTracker />
-      <div className="min-h-screen bg-[#040a14] text-slate-100 selection:bg-sky-400/35 selection:text-sky-50 flex flex-col justify-between relative overflow-hidden">
+      <div className="min-h-screen bg-[#05030a] text-zinc-100 selection:bg-purple-500/35 selection:text-purple-100 flex flex-col justify-between relative overflow-hidden">
         {/* Arctic Night Aurora & Multi-Layer 2D Snowfall */}
         <Snowfall enabled={snowEnabled} />
 

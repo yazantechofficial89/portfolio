@@ -64,36 +64,36 @@ export default function SkillsPage() {
   const filteredSkills = getFilteredSkills();
 
   return (
-    <div className="pt-28 pb-24 relative overflow-hidden bg-transparent text-slate-100 min-h-screen">
+    <div className="pt-28 pb-24 relative overflow-hidden bg-transparent text-zinc-100 min-h-screen">
       <PageBackground variant="aurora" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20 relative z-10">
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 bg-sky-500/10 text-xs font-mono tracking-wider uppercase mb-3">
-            <Snowflake className="w-3.5 h-3.5 text-sky-400" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
+            <Snowflake className="w-3.5 h-3.5 text-purple-400" />
             Technical Stack &amp; Architecture
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             Skills, Architecture &amp; <span className="text-gradient">MERN Expertise</span>
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed font-normal">
+          <p className="mt-4 text-base sm:text-lg text-zinc-300 leading-relaxed font-normal">
             A comprehensive breakdown of how I engineer scalable full-stack web applications, solve complex problems, and foster collaborative teamwork.
           </p>
         </div>
 
         {/* FEATURED SPOTLIGHT: MERN STACK DEVELOPMENT */}
         <section className="relative p-6 sm:p-10 lg:p-12 rounded-3xl liquid-glass shadow-2xl">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-sky-300/15">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 border-b border-purple-300/15">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 bg-sky-500/10 text-xs font-mono font-medium uppercase tracking-wider mb-3">
-                <Workflow className="w-3.5 h-3.5 text-sky-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono font-medium uppercase tracking-wider mb-3">
+                <Workflow className="w-3.5 h-3.5 text-purple-400" />
                 Core Specialization
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                 MERN Stack Development
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
+              <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
                 I build full-stack web applications using <strong className="text-white">MongoDB, Express.js, React, and Node.js</strong>. I enjoy creating responsive user interfaces, developing server-side functionality, and connecting applications to databases.
               </p>
             </div>
@@ -104,11 +104,11 @@ export default function SkillsPage() {
                 href="https://sevasetu-3h83.onrender.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl liquid-pill text-xs font-mono text-sky-100 hover:text-white transition-all shadow-md group"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl liquid-pill text-xs font-mono text-purple-100 hover:text-white transition-all shadow-md group"
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span>See Production MERN: <strong className="text-white">SevaSetu</strong></span>
-                <ExternalLink className="w-3.5 h-3.5 text-sky-400 group-hover:text-white transition-colors" />
+                <ExternalLink className="w-3.5 h-3.5 text-purple-400 group-hover:text-white transition-colors" />
               </a>
             </div>
           </div>
@@ -129,19 +129,19 @@ export default function SkillsPage() {
                   key={idx}
                   className="p-5 rounded-2xl liquid-glass-interactive group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#091526] border border-sky-300/25 flex items-center justify-center text-sky-200 group-hover:scale-105 transition-all mb-4 shadow-[inset_0_1px_1px_rgba(224,242,254,0.14)]">
-                    <IconComp className="w-5 h-5 text-sky-200" />
+                  <div className="w-10 h-10 rounded-xl bg-[#0c0818] border border-purple-300/25 flex items-center justify-center text-purple-200 group-hover:scale-105 transition-all mb-4 shadow-[inset_0_1px_1px_rgba(243,232,255,0.14)]">
+                    <IconComp className="w-5 h-5 text-purple-200" />
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-semibold block mb-1">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-purple-400 font-semibold block mb-1">
                     {item.role}
                   </span>
-                  <h3 className="text-base font-bold text-white group-hover:text-sky-200 transition-colors">
+                  <h3 className="text-base font-bold text-white group-hover:text-purple-200 transition-colors">
                     {item.name}
                   </h3>
-                  <p className="mt-2 text-xs font-medium text-slate-200 leading-snug">
+                  <p className="mt-2 text-xs font-medium text-zinc-200 leading-snug">
                     {item.desc}
                   </p>
-                  <p className="mt-2 text-[11px] text-slate-400 leading-relaxed border-t border-sky-300/15 pt-2 font-normal">
+                  <p className="mt-2 text-[11px] text-zinc-400 leading-relaxed border-t border-purple-300/15 pt-2 font-normal">
                     {item.detail}
                   </p>
                 </div>
@@ -153,14 +153,14 @@ export default function SkillsPage() {
         {/* WORK PHILOSOPHY & CORE STRENGTHS */}
         <section className="space-y-8">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 bg-sky-500/10 text-xs font-mono tracking-wider uppercase mb-2">
-              <BrainCircuit className="w-3.5 h-3.5 text-sky-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-2">
+              <BrainCircuit className="w-3.5 h-3.5 text-purple-400" />
               Core Strengths &amp; Mindset
             </div>
             <h2 className="text-3xl font-extrabold text-white tracking-tight">
               How I Think, Collaborate &amp; Deliver
             </h2>
-            <p className="mt-2 text-sm text-slate-300 font-normal">
+            <p className="mt-2 text-sm text-zinc-300 font-normal">
               Beyond syntax and frameworks, these core values shape my engineering standard and team contributions.
             </p>
           </div>
@@ -181,21 +181,21 @@ export default function SkillsPage() {
                   className="p-6 sm:p-7 rounded-2xl liquid-glass-interactive group"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-11 h-11 rounded-xl bg-[#091526] border border-sky-300/25 flex items-center justify-center text-sky-200 group-hover:scale-105 transition-transform shadow-[inset_0_1px_1px_rgba(224,242,254,0.14)]">
-                      <IconComp className="w-5 h-5 text-sky-200" />
+                    <div className="w-11 h-11 rounded-xl bg-[#0c0818] border border-purple-300/25 flex items-center justify-center text-purple-200 group-hover:scale-105 transition-transform shadow-[inset_0_1px_1px_rgba(243,232,255,0.14)]">
+                      <IconComp className="w-5 h-5 text-purple-200" />
                     </div>
-                    <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/20">
+                    <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/20">
                       {val.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-white group-hover:text-sky-200 transition-colors">
+                  <h3 className="text-lg font-bold text-white group-hover:text-purple-200 transition-colors">
                     {val.title}
                   </h3>
-                  <p className="text-xs font-mono text-sky-400/90 mt-0.5 mb-3">
+                  <p className="text-xs font-mono text-purple-400/90 mt-0.5 mb-3">
                     {val.tagline}
                   </p>
-                  <p className="text-sm text-slate-300 leading-relaxed font-normal">
+                  <p className="text-sm text-zinc-300 leading-relaxed font-normal">
                     {val.desc}
                   </p>
                 </div>
@@ -207,14 +207,14 @@ export default function SkillsPage() {
         {/* INTERACTIVE TECHNOLOGY MATRIX */}
         <section className="space-y-8 pt-4">
           <div className="text-center max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 bg-sky-500/10 text-xs font-mono tracking-wider uppercase mb-2">
-              <Cpu className="w-3.5 h-3.5 text-sky-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-2">
+              <Cpu className="w-3.5 h-3.5 text-purple-400" />
               Proficiency Matrix
             </div>
             <h2 className="text-3xl font-extrabold text-white tracking-tight">
               Tools, Libraries &amp; Runtimes
             </h2>
-            <p className="mt-2 text-sm text-slate-300 font-normal">
+            <p className="mt-2 text-sm text-zinc-300 font-normal">
               Filter by engineering domain to explore specific proficiencies and tooling experience.
             </p>
           </div>
@@ -229,8 +229,8 @@ export default function SkillsPage() {
                   onClick={() => setActiveTab(tab.key)}
                   className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 border cursor-pointer ${
                     isSelected
-                      ? 'bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 text-white font-semibold border-sky-200/45 shadow-[0_0_20px_rgba(56,189,248,0.45)]'
-                      : 'bg-[#091526]/75 text-slate-300 border-sky-300/15 hover:text-white hover:border-sky-300/40 backdrop-blur-md'
+                      ? 'bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 text-white font-semibold border-purple-200/45 shadow-[0_0_20px_rgba(168,85,247,0.45)]'
+                      : 'bg-[#0c0818]/75 text-zinc-300 border-purple-300/15 hover:text-white hover:border-purple-300/40 backdrop-blur-md'
                   }`}
                 >
                   {tab.label}
@@ -261,29 +261,29 @@ export default function SkillsPage() {
                 >
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#091526] border border-sky-300/25 flex items-center justify-center text-sky-200 group-hover:scale-105 transition-all shadow-[inset_0_1px_1px_rgba(224,242,254,0.14)]">
-                        <SkillIcon className="w-5 h-5 text-sky-200" />
+                      <div className="w-10 h-10 rounded-xl bg-[#0c0818] border border-purple-300/25 flex items-center justify-center text-purple-200 group-hover:scale-105 transition-all shadow-[inset_0_1px_1px_rgba(243,232,255,0.14)]">
+                        <SkillIcon className="w-5 h-5 text-purple-200" />
                       </div>
                       <div>
-                        <h4 className="text-sm font-bold text-white group-hover:text-sky-200 transition-colors">
+                        <h4 className="text-sm font-bold text-white group-hover:text-purple-200 transition-colors">
                           {skill.name}
                         </h4>
-                        <span className="text-[11px] font-mono text-slate-400">
+                        <span className="text-[11px] font-mono text-zinc-400">
                           {skill.category}
                         </span>
                       </div>
                     </div>
 
-                    <span className="text-xs font-mono font-bold text-sky-200 liquid-pill px-2.5 py-0.5 rounded-md">
+                    <span className="text-xs font-mono font-bold text-purple-200 liquid-pill px-2.5 py-0.5 rounded-md">
                       {skill.level}%
                     </span>
                   </div>
 
                   {/* Progress Bar */}
-                  <div className="w-full bg-sky-400/10 rounded-full h-1.5 overflow-hidden">
+                  <div className="w-full bg-purple-400/10 rounded-full h-1.5 overflow-hidden">
                     <div
                       style={{ width: `${skill.level}%` }}
-                      className="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 h-1.5 rounded-full transition-all duration-500 shadow-[0_0_8px_rgba(56,189,248,0.45)]"
+                      className="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-indigo-400 h-1.5 rounded-full transition-all duration-500 shadow-[0_0_8px_rgba(168,85,247,0.45)]"
                     />
                   </div>
                 </div>
@@ -295,25 +295,25 @@ export default function SkillsPage() {
         {/* ARCHITECTURAL COMPETENCIES - Frost Glass */}
         <section className="p-8 sm:p-12 rounded-3xl liquid-glass">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase font-mono tracking-wider text-sky-400 font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-purple-400 font-semibold">
               Software Architecture
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
               Engineering Disciplines &amp; Standards
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-slate-300 font-normal">
+            <p className="mt-2 text-xs sm:text-sm text-zinc-300 font-normal">
               Industry practices I adhere to when designing resilient backend systems and client applications.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {architecturalCompetencies.map((item, i) => (
-              <div key={i} className="p-5 rounded-2xl bg-[#071121]/85 border border-sky-300/15 hover:border-sky-300/40 transition-colors">
+              <div key={i} className="p-5 rounded-2xl bg-[#0a0616]/85 border border-purple-300/15 hover:border-purple-300/40 transition-colors">
                 <div className="flex items-center gap-2 mb-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                   <h3 className="text-sm font-bold text-white">{item.title}</h3>
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed pl-6 font-normal">{item.desc}</p>
+                <p className="text-xs text-zinc-300 leading-relaxed pl-6 font-normal">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -325,20 +325,20 @@ export default function SkillsPage() {
             <h3 className="text-xl sm:text-2xl font-bold text-white">
               Interested in collaborating or hiring a MERN developer?
             </h3>
-            <p className="text-sm text-slate-300 mt-1 font-normal">
+            <p className="text-sm text-zinc-300 mt-1 font-normal">
               Let's connect to discuss full-stack projects, architecture, or software engineering roles.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/projects"
-              className="px-5 py-2.5 rounded-xl liquid-pill text-slate-200 hover:text-white text-xs font-semibold hover:bg-sky-500/15 transition-all"
+              className="px-5 py-2.5 rounded-xl liquid-pill text-zinc-200 hover:text-white text-xs font-semibold hover:bg-purple-500/15 transition-all"
             >
               Explore Projects
             </Link>
             <Link
               to="/contact"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white text-xs font-semibold shadow-lg shadow-sky-900/40 transition-all flex items-center gap-1.5"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 text-white text-xs font-semibold shadow-lg shadow-purple-950/50 transition-all flex items-center gap-1.5"
             >
               <span>Get in Touch</span>
               <ArrowRight className="w-3.5 h-3.5" />

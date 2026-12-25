@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Full-Viewport 2D Winter Snowfall & Aurora Canvas Engine
- * Renders multi-depth snowflakes, 6-point ice crystals, arctic night stars,
- * and drifting Aurora Borealis clouds while respecting prefers-reduced-motion.
+ * Full-Viewport 2D Midnight Winter Snowfall & Violet Frost Aurora Canvas Engine
+ * Renders multi-depth white/silver snowflakes, 6-point ice crystals, arctic night stars,
+ * and subtle midnight violet aurora clouds while respecting prefers-reduced-motion.
  */
 export default function Snowfall({ enabled = true }) {
   const canvasRef = useRef(null);
@@ -51,7 +51,7 @@ export default function Snowfall({ enabled = true }) {
     let midFlakes = [];
     let crystalFlakes = [];
 
-    const snowColors = ['#ffffff', '#f0f9ff', '#e0f2fe', '#bae6fd', '#cffafe'];
+    const snowColors = ['#ffffff', '#f8fafc', '#f1f5f9', '#f3e8ff', '#e2e8f0'];
 
     const initScene = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -72,7 +72,7 @@ export default function Snowfall({ enabled = true }) {
       const countMid = Math.min(Math.max(Math.floor(area / 18000), 40), 95);
       const countCrystal = Math.min(Math.max(Math.floor(area / 65000), 10), 24);
 
-      // Subtle Arctic Night Stars
+      // Subtle Midnight Night Stars
       nightStars = Array.from({ length: countStars }, () => ({
         x: Math.random() * width,
         y: Math.random() * height * 0.72,
@@ -123,16 +123,16 @@ export default function Snowfall({ enabled = true }) {
         rotation: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.015,
         alpha: Math.random() * 0.35 + 0.45,
-        color: Math.random() < 0.7 ? '#ffffff' : '#bae6fd',
+        color: Math.random() < 0.75 ? '#ffffff' : '#e9d5ff',
       }));
 
-      // Aurora Borealis Ambient Clouds
+      // Midnight Violet & Frost Indigo Aurora Clouds
       auroraClouds = [
         {
           x: width * 0.22,
           y: height * 0.22,
           radius: Math.min(width, height) * 0.48,
-          color: 'rgba(56, 189, 248, 0.045)', // Glacier Sky
+          color: 'rgba(168, 85, 247, 0.048)', // Royal Violet
           driftX: 0.018,
           driftY: 0.008,
         },
@@ -140,7 +140,7 @@ export default function Snowfall({ enabled = true }) {
           x: width * 0.78,
           y: height * 0.32,
           radius: Math.min(width, height) * 0.42,
-          color: 'rgba(45, 212, 191, 0.035)', // Aurora Teal
+          color: 'rgba(99, 102, 241, 0.038)', // Frost Indigo
           driftX: -0.014,
           driftY: 0.01,
         },
@@ -148,7 +148,7 @@ export default function Snowfall({ enabled = true }) {
           x: width * 0.5,
           y: height * 0.82,
           radius: Math.min(width, height) * 0.4,
-          color: 'rgba(129, 140, 248, 0.03)', // Frost Indigo
+          color: 'rgba(226, 232, 240, 0.022)', // Ice Silver Mist
           driftX: 0.01,
           driftY: -0.008,
         },
@@ -169,7 +169,6 @@ export default function Snowfall({ enabled = true }) {
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(0, -r);
-        // Tiny crystalline branches
         ctx.moveTo(0, -r * 0.55);
         ctx.lineTo(-r * 0.24, -r * 0.75);
         ctx.moveTo(0, -r * 0.55);
@@ -187,7 +186,7 @@ export default function Snowfall({ enabled = true }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Aurora Borealis Glows
+      // 1. Aurora Glows
       for (let i = 0; i < auroraClouds.length; i++) {
         const cloud = auroraClouds[i];
         if (animate) {
@@ -211,7 +210,7 @@ export default function Snowfall({ enabled = true }) {
         ctx.fill();
       }
 
-      // 2. Subtle Arctic Night Stars
+      // 2. Subtle Night Stars
       for (let i = 0; i < nightStars.length; i++) {
         const s = nightStars[i];
         if (animate) s.phase += s.speed;
@@ -220,12 +219,11 @@ export default function Snowfall({ enabled = true }) {
           : s.baseAlpha;
         ctx.beginPath();
         ctx.arc(s.x + mouse.x * 4, s.y + mouse.y * 4, s.radius, 0, Math.PI * 2);
-        ctx.fillStyle = '#e0f2fe';
+        ctx.fillStyle = '#f3e8ff';
         ctx.globalAlpha = alpha;
         ctx.fill();
       }
 
-      // If snowfall animation is disabled by user, stop after drawing calm night sky + aurora
       if (!enabled) {
         ctx.globalAlpha = 1;
         return;
@@ -273,7 +271,7 @@ export default function Snowfall({ enabled = true }) {
         const fx = f.x + windParallax1;
         const grad = ctx.createRadialGradient(fx, f.y, 0, fx, f.y, f.radius * 2.1);
         grad.addColorStop(0, f.color);
-        grad.addColorStop(0.55, 'rgba(186, 230, 253, 0.35)');
+        grad.addColorStop(0.55, 'rgba(241, 245, 249, 0.32)');
         grad.addColorStop(1, 'transparent');
 
         ctx.beginPath();

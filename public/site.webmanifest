@@ -4,8 +4,8 @@
   "description": "Official portfolio of Yazan Gupta, Full-Stack Web Developer & creator of SevaSetu.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#040a14",
-  "theme_color": "#040a14",
+  "background_color": "#05030a",
+  "theme_color": "#05030a",
   "icons": [
     {
       "src": "/favicon-192x192.png",

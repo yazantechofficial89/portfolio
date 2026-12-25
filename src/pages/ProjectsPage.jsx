@@ -86,18 +86,18 @@ export default function ProjectsPage() {
   });
 
   return (
-    <div className="pt-28 pb-20 bg-transparent text-slate-100 min-h-screen relative overflow-hidden">
+    <div className="pt-28 pb-20 bg-transparent text-zinc-100 min-h-screen relative overflow-hidden">
       <PageBackground variant="glacier" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 text-xs font-mono tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono tracking-wider uppercase mb-3">
             ❄️ Portfolio Work
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             Featured <span className="text-gradient">Projects &amp; Products</span>
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 font-normal">
+          <p className="mt-4 text-base sm:text-lg text-zinc-300 font-normal">
             A curated showcase of production-ready web applications, full-stack platforms, and developer tooling built by Yazan Gupta.
           </p>
         </div>
@@ -106,13 +106,13 @@ export default function ProjectsPage() {
         <div className="mt-12 flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center">
           {/* Search Input - Frost Glass */}
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-sky-400 absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-purple-400 absolute left-4 top-1/2 -tranzinc-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search projects by name, tag, or stack..."
-              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:shadow-[0_0_15px_rgba(56,189,248,0.25)] backdrop-blur-md transition-all"
+              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:shadow-[0_0_15px_rgba(168,85,247,0.25)] backdrop-blur-md transition-all"
             />
           </div>
 
@@ -124,8 +124,8 @@ export default function ProjectsPage() {
                 onClick={() => setActiveCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 text-white font-bold shadow-[0_0_20px_rgba(56,189,248,0.45)] border border-sky-200/45'
-                    : 'bg-[#091526]/75 border border-sky-300/20 text-slate-300 hover:text-white hover:border-sky-300/45 backdrop-blur-md'
+                    ? 'bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 text-white font-bold shadow-[0_0_20px_rgba(168,85,247,0.45)] border border-purple-200/45'
+                    : 'bg-[#0c0818]/75 border border-purple-300/20 text-zinc-300 hover:text-white hover:border-purple-300/45 backdrop-blur-md'
                 }`}
               >
                 {cat}
@@ -135,14 +135,14 @@ export default function ProjectsPage() {
         </div>
 
         {/* Counter */}
-        <div className="mt-6 flex items-center justify-between text-xs text-slate-400 font-mono">
+        <div className="mt-6 flex items-center justify-between text-xs text-zinc-400 font-mono">
           <span>
             Showing {filteredProjects.length} of {allProjects.length} projects
           </span>
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="text-sky-400 hover:underline cursor-pointer"
+              className="text-purple-400 hover:underline cursor-pointer"
             >
               Clear search
             </button>
@@ -154,7 +154,7 @@ export default function ProjectsPage() {
           {filteredProjects.map((project) => (
             <div
               key={project.id || project._id}
-              className="group flex flex-col rounded-3xl liquid-glass-interactive border-sky-300/20 hover:border-sky-300/50 overflow-hidden shadow-[0_0_35px_rgba(56,189,248,0.12)]"
+              className="group flex flex-col rounded-3xl liquid-glass-interactive border-purple-300/20 hover:border-purple-300/50 overflow-hidden shadow-[0_0_35px_rgba(168,85,247,0.12)]"
             >
               {/* Multi-Image Carousel Preview */}
               <div className="relative">
@@ -169,12 +169,12 @@ export default function ProjectsPage() {
 
                 {/* Top Badges */}
                 <div className="absolute top-3 left-3 flex items-center gap-2 pointer-events-none z-10">
-                  <span className="px-3 py-1 rounded-full text-xs font-mono font-medium liquid-pill text-sky-200 border-sky-300/30">
+                  <span className="px-3 py-1 rounded-full text-xs font-mono font-medium liquid-pill text-purple-200 border-purple-300/30">
                     {project.category}
                   </span>
                   {project.featured && (
-                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium liquid-pill text-sky-100 border-sky-300/30">
-                      <Star className="w-3 h-3 text-sky-300 fill-sky-300" />
+                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium liquid-pill text-purple-100 border-purple-300/30">
+                      <Star className="w-3 h-3 text-purple-300 fill-purple-300" />
                       Featured
                     </span>
                   )}
@@ -184,10 +184,10 @@ export default function ProjectsPage() {
               {/* Details */}
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-xl font-bold text-white group-hover:text-sky-200 transition-colors line-clamp-1">
+                  <h3 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors line-clamp-1">
                     {project.title}
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3 font-normal">
+                  <p className="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-3 font-normal">
                     {project.description}
                   </p>
 
@@ -195,7 +195,7 @@ export default function ProjectsPage() {
                   {project.features && project.features.length > 0 && (
                     <div className="mt-4 space-y-1.5">
                       {project.features.map((feat, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
+                        <div key={i} className="flex items-center gap-2 text-xs text-zinc-300">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                           <span className="truncate">{feat}</span>
                         </div>
@@ -209,7 +209,7 @@ export default function ProjectsPage() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-sky-500/10 text-sky-200 border border-sky-300/25"
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono font-medium bg-purple-500/10 text-purple-200 border border-purple-300/25"
                         >
                           {tag}
                         </span>
@@ -219,13 +219,13 @@ export default function ProjectsPage() {
                 </div>
 
                 {/* Actions */}
-                <div className="mt-6 pt-4 border-t border-sky-300/20 flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-purple-300/20 flex items-center justify-between">
                   {project.demoUrl && project.demoUrl !== '#' && (
                     <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-300 hover:text-indigo-200 transition-colors"
                     >
                       <span>Live Preview</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export default function ProjectsPage() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 hover:text-white transition-colors"
                     >
                       <Github className="w-4 h-4" />
                       <span>Source Code</span>
@@ -251,15 +251,15 @@ export default function ProjectsPage() {
 
         {/* Loading & Empty States */}
         {isLoading ? (
-          <div className="py-24 text-center rounded-3xl liquid-glass border-sky-300/20 mt-8 flex flex-col items-center justify-center">
-            <div className="w-10 h-10 border-2 border-sky-300/20 border-t-sky-400 rounded-full animate-spin mb-4" />
-            <p className="text-sm font-mono text-slate-300">Loading projects from MongoDB...</p>
+          <div className="py-24 text-center rounded-3xl liquid-glass border-purple-300/20 mt-8 flex flex-col items-center justify-center">
+            <div className="w-10 h-10 border-2 border-purple-300/20 border-t-purple-400 rounded-full animate-spin mb-4" />
+            <p className="text-sm font-mono text-zinc-300">Loading projects from MongoDB...</p>
           </div>
         ) : filteredProjects.length === 0 ? (
-          <div className="py-20 text-center rounded-3xl liquid-glass border-sky-300/20 mt-8">
-            <Code2 className="w-12 h-12 text-slate-500 mx-auto mb-3" />
+          <div className="py-20 text-center rounded-3xl liquid-glass border-purple-300/20 mt-8">
+            <Code2 className="w-12 h-12 text-zinc-500 mx-auto mb-3" />
             <h3 className="text-lg font-bold text-white">No projects found</h3>
-            <p className="text-sm text-slate-400 mt-1">
+            <p className="text-sm text-zinc-400 mt-1">
               Add projects to your "projects" collection in MongoDB Atlas to display them here!
             </p>
           </div>
@@ -282,40 +282,40 @@ export default function ProjectsPage() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   onClick={() => setGalleryModal(null)}
-                  className="fixed inset-0 bg-slate-950/90 backdrop-blur-xl"
+                  className="fixed inset-0 bg-black/90 backdrop-blur-xl"
                 />
 
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="relative w-full max-w-5xl bg-[#091526] border border-sky-300/35 rounded-3xl shadow-[0_25px_60px_rgba(56,189,248,0.2)] overflow-hidden z-10 max-h-[92vh] flex flex-col"
+                  className="relative w-full max-w-5xl bg-[#0c0818] border border-purple-300/35 rounded-3xl shadow-[0_25px_60px_rgba(168,85,247,0.2)] overflow-hidden z-10 max-h-[92vh] flex flex-col"
                 >
                   {/* Header */}
-                  <div className="p-4 sm:p-5 border-b border-sky-300/20 flex items-center justify-between bg-[#040a14]/90">
+                  <div className="p-4 sm:p-5 border-b border-purple-300/20 flex items-center justify-between bg-[#05030a]/90">
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-white line-clamp-1">
                         {project.title}
                       </h3>
-                      <p className="text-xs text-sky-300/85 font-mono mt-0.5">
+                      <p className="text-xs text-purple-300/85 font-mono mt-0.5">
                         Screenshot {activeIndex + 1} of {modalImages.length} &bull; {project.category}
                       </p>
                     </div>
 
                     <button
                       onClick={() => setGalleryModal(null)}
-                      className="p-2 rounded-xl liquid-pill text-slate-300 hover:text-white border-sky-300/30 transition-colors cursor-pointer"
+                      className="p-2 rounded-xl liquid-pill text-zinc-300 hover:text-white border-purple-300/30 transition-colors cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
 
                   {/* Main Large Image */}
-                  <div className="p-4 sm:p-6 bg-[#040a14] flex-1 flex items-center justify-center overflow-auto max-h-[60vh] relative group">
+                  <div className="p-4 sm:p-6 bg-[#05030a] flex-1 flex items-center justify-center overflow-auto max-h-[60vh] relative group">
                     <img
                       src={currentImg}
                       alt={`${project.title} screenshot ${activeIndex + 1}`}
-                      className="max-w-full max-h-[55vh] object-contain rounded-xl shadow-2xl border border-sky-300/20"
+                      className="max-w-full max-h-[55vh] object-contain rounded-xl shadow-2xl border border-purple-300/20"
                     />
 
                     {modalImages.length > 1 && (
@@ -327,7 +327,7 @@ export default function ProjectsPage() {
                               index: activeIndex === 0 ? modalImages.length - 1 : activeIndex - 1,
                             })
                           }
-                          className="absolute left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-sky-500/80 border border-sky-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
+                          className="absolute left-6 top-1/2 -tranzinc-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
                         >
                           <ChevronLeft className="w-5 h-5" />
                         </button>
@@ -338,7 +338,7 @@ export default function ProjectsPage() {
                               index: activeIndex === modalImages.length - 1 ? 0 : activeIndex + 1,
                             })
                           }
-                          className="absolute right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-sky-500/80 border border-sky-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
+                          className="absolute right-6 top-1/2 -tranzinc-y-1/2 w-10 h-10 rounded-full bg-black/75 hover:bg-purple-500/80 border border-purple-300/40 text-white flex items-center justify-center backdrop-blur-md cursor-pointer transition-all hover:scale-110"
                         >
                           <ChevronRight className="w-5 h-5" />
                         </button>
@@ -348,15 +348,15 @@ export default function ProjectsPage() {
 
                   {/* Thumbnails Strip */}
                   {modalImages.length > 1 && (
-                    <div className="p-3 bg-[#071121] border-t border-sky-300/20 flex items-center justify-center gap-2 overflow-x-auto">
+                    <div className="p-3 bg-[#0a0616] border-t border-purple-300/20 flex items-center justify-center gap-2 overflow-x-auto">
                       {modalImages.map((img, i) => (
                         <button
                           key={i}
                           onClick={() => setGalleryModal({ project, index: i })}
                           className={`h-14 w-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer flex-shrink-0 ${
                             activeIndex === i
-                              ? 'border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.8)] scale-105'
-                              : 'border-sky-300/25 opacity-60 hover:opacity-100'
+                              ? 'border-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.8)] scale-105'
+                              : 'border-purple-300/25 opacity-60 hover:opacity-100'
                           }`}
                         >
                           <img src={img} alt={`thumb ${i}`} className="w-full h-full object-cover" />
@@ -366,15 +366,15 @@ export default function ProjectsPage() {
                   )}
 
                   {/* Footer Info */}
-                  <div className="p-4 sm:p-5 border-t border-sky-300/20 bg-[#091526] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <p className="text-xs text-slate-300 max-w-xl line-clamp-2">{project.description}</p>
+                  <div className="p-4 sm:p-5 border-t border-purple-300/20 bg-[#0c0818] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <p className="text-xs text-zinc-300 max-w-xl line-clamp-2">{project.description}</p>
                     <div className="flex items-center gap-3">
                       {project.demoUrl && project.demoUrl !== '#' && (
                         <a
                           href={project.demoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 shadow-[0_0_18px_rgba(56,189,248,0.4)] transition-all"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 shadow-[0_0_18px_rgba(168,85,247,0.4)] transition-all"
                         >
                           <span>Live Preview</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -385,7 +385,7 @@ export default function ProjectsPage() {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 liquid-pill border-sky-300/30 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-zinc-300 liquid-pill border-purple-300/30 hover:text-white transition-colors"
                         >
                           <Github className="w-3.5 h-3.5" />
                           <span>Source Code</span>

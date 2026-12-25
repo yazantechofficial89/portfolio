@@ -124,18 +124,18 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="pt-28 pb-20 bg-transparent text-slate-100 min-h-screen relative overflow-hidden">
+    <div className="pt-28 pb-20 bg-transparent text-zinc-100 min-h-screen relative overflow-hidden">
       <PageBackground variant="frost" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-sky-200 border-sky-300/30 bg-sky-500/10 text-xs font-mono tracking-wider uppercase mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
             ❄️ Get In Touch
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             Let's Build Something <span className="text-gradient">Extraordinary</span>
           </h1>
-          <p className="mt-4 text-base text-slate-300 font-normal">
+          <p className="mt-4 text-base text-zinc-300 font-normal">
             Have an exciting project in mind, want to discuss software engineering roles, or want to collaborate? Reach out directly.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function ContactPage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="p-8 rounded-3xl liquid-glass">
               <h2 className="text-xl font-bold text-white mb-2">Direct Contact Channels</h2>
-              <p className="text-sm text-slate-300 mb-6 font-normal">
+              <p className="text-sm text-zinc-300 mb-6 font-normal">
                 Connect directly via WhatsApp, Phone call, Email, or professional networks.
               </p>
 
@@ -155,7 +155,7 @@ export default function ContactPage() {
                   href={`https://wa.me/${cleanPhone}?text=Hi%20Yazan,%20I%20am%20reaching%20out%20from%20your%20portfolio.`}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between p-4 rounded-2xl bg-[#091526]/85 border border-emerald-500/30 hover:border-emerald-400 hover:bg-[#091526] transition-all group"
+                  className="flex items-center justify-between p-4 rounded-2xl bg-[#0c0818]/85 border border-emerald-500/30 hover:border-emerald-400 hover:bg-[#0c0818] transition-all group"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-emerald-950/40 text-emerald-400 flex items-center justify-center border border-emerald-500/30 group-hover:scale-105 transition-transform shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]">
@@ -175,16 +175,16 @@ export default function ContactPage() {
                 </a>
 
                 {/* Email card */}
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-[#091526]/85 border border-sky-300/20">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-[#0c0818]/85 border border-purple-300/20">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#091526] text-sky-200 flex items-center justify-center border border-sky-300/25 shadow-[inset_0_1px_1px_rgba(224,242,254,0.12)]">
-                      <Mail className="w-5 h-5 text-sky-200" />
+                    <div className="w-10 h-10 rounded-xl bg-[#0c0818] text-purple-200 flex items-center justify-center border border-purple-300/25 shadow-[inset_0_1px_1px_rgba(243,232,255,0.12)]">
+                      <Mail className="w-5 h-5 text-purple-200" />
                     </div>
                     <div>
-                      <div className="text-xs text-sky-200/85 font-medium font-mono">Email Address</div>
+                      <div className="text-xs text-purple-200/85 font-medium font-mono">Email Address</div>
                       <a
                         href={`mailto:${personalData.email}`}
-                        className="text-sm font-semibold text-white hover:text-sky-200 transition-colors"
+                        className="text-sm font-semibold text-white hover:text-purple-200 transition-colors"
                       >
                         {personalData.email}
                       </a>
@@ -192,7 +192,7 @@ export default function ContactPage() {
                   </div>
                   <button
                     onClick={handleCopyEmail}
-                    className="p-2 rounded-xl liquid-pill text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    className="p-2 rounded-xl liquid-pill text-zinc-300 hover:text-white transition-colors cursor-pointer"
                     title="Copy Email"
                   >
                     {copiedEmail ? (
@@ -204,16 +204,16 @@ export default function ContactPage() {
                 </div>
 
                 {/* Phone card */}
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-[#091526]/85 border border-sky-300/20">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-[#0c0818]/85 border border-purple-300/20">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#091526] text-sky-200 flex items-center justify-center border border-sky-300/25 shadow-[inset_0_1px_1px_rgba(224,242,254,0.12)]">
-                      <Phone className="w-5 h-5 text-sky-200" />
+                    <div className="w-10 h-10 rounded-xl bg-[#0c0818] text-purple-200 flex items-center justify-center border border-purple-300/25 shadow-[inset_0_1px_1px_rgba(243,232,255,0.12)]">
+                      <Phone className="w-5 h-5 text-purple-200" />
                     </div>
                     <div>
-                      <div className="text-xs text-sky-200/85 font-medium font-mono">Phone Number</div>
+                      <div className="text-xs text-purple-200/85 font-medium font-mono">Phone Number</div>
                       <a
                         href={`tel:${personalData.phone}`}
-                        className="text-sm font-semibold text-white hover:text-sky-200 transition-colors"
+                        className="text-sm font-semibold text-white hover:text-purple-200 transition-colors"
                       >
                         {personalData.phone}
                       </a>
@@ -221,7 +221,7 @@ export default function ContactPage() {
                   </div>
                   <button
                     onClick={handleCopyPhone}
-                    className="p-2 rounded-xl liquid-pill text-slate-300 hover:text-white transition-colors cursor-pointer"
+                    className="p-2 rounded-xl liquid-pill text-zinc-300 hover:text-white transition-colors cursor-pointer"
                     title="Copy Phone"
                   >
                     {copiedPhone ? (
@@ -233,12 +233,12 @@ export default function ContactPage() {
                 </div>
 
                 {/* Location card */}
-                <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#091526]/85 border border-sky-300/20">
-                  <div className="w-10 h-10 rounded-xl bg-[#091526] text-sky-200 flex items-center justify-center border border-sky-300/25 shadow-[inset_0_1px_1px_rgba(224,242,254,0.12)]">
-                    <MapPin className="w-5 h-5 text-sky-200" />
+                <div className="flex items-center gap-3 p-4 rounded-2xl bg-[#0c0818]/85 border border-purple-300/20">
+                  <div className="w-10 h-10 rounded-xl bg-[#0c0818] text-purple-200 flex items-center justify-center border border-purple-300/25 shadow-[inset_0_1px_1px_rgba(243,232,255,0.12)]">
+                    <MapPin className="w-5 h-5 text-purple-200" />
                   </div>
                   <div>
-                    <div className="text-xs text-sky-200/85 font-medium font-mono">Location</div>
+                    <div className="text-xs text-purple-200/85 font-medium font-mono">Location</div>
                     <div className="text-sm font-semibold text-white">
                       {personalData.location}
                     </div>
@@ -247,8 +247,8 @@ export default function ContactPage() {
               </div>
 
               {/* Social Channels */}
-              <div className="mt-8 pt-6 border-t border-sky-300/15">
-                <span className="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold block mb-3">
+              <div className="mt-8 pt-6 border-t border-purple-300/15">
+                <span className="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold block mb-3">
                   Find me online
                 </span>
                 <div className="grid grid-cols-2 gap-3">
@@ -256,25 +256,25 @@ export default function ContactPage() {
                     href={personalData.socials.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-slate-200 hover:text-white hover:border-sky-300/40 transition-all"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-zinc-200 hover:text-white hover:border-purple-300/40 transition-all"
                   >
-                    <Github className="w-4 h-4 text-sky-200" />
+                    <Github className="w-4 h-4 text-purple-200" />
                     <span>GitHub</span>
                   </a>
                   <a
                     href={personalData.socials.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-slate-200 hover:text-white hover:border-sky-300/40 transition-all"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-zinc-200 hover:text-white hover:border-purple-300/40 transition-all"
                   >
-                    <Linkedin className="w-4 h-4 text-sky-300" />
+                    <Linkedin className="w-4 h-4 text-purple-300" />
                     <span>LinkedIn</span>
                   </a>
                   <a
                     href={personalData.socials.instagram}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-slate-200 hover:text-white hover:border-indigo-300/40 transition-all"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-zinc-200 hover:text-white hover:border-indigo-300/40 transition-all"
                   >
                     <Instagram className="w-4 h-4 text-indigo-300" />
                     <span>Instagram</span>
@@ -283,7 +283,7 @@ export default function ContactPage() {
                     href={personalData.socials.whatsapp}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-slate-200 hover:text-emerald-400 hover:border-emerald-500/30 transition-all"
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl liquid-pill text-xs font-mono text-zinc-200 hover:text-emerald-400 hover:border-emerald-500/30 transition-all"
                   >
                     <WhatsApp className="w-4 h-4 text-emerald-400 fill-current" />
                     <span>WhatsApp</span>
@@ -299,12 +299,12 @@ export default function ContactPage() {
               <h2 className="text-xl font-bold text-white mb-6">Send an Enquiry</h2>
 
               {submitted ? (
-                <div className="p-8 text-center rounded-2xl bg-[#091526]/75 border border-sky-300/20 text-slate-200">
+                <div className="p-8 text-center rounded-2xl bg-[#0c0818]/75 border border-purple-300/20 text-zinc-200">
                   <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
                     <CheckCircle2 className="w-9 h-9" />
                   </div>
                   <h3 className="text-2xl font-bold text-white">Your Enquiry is Ready!</h3>
-                  <p className="text-sm text-slate-300 mt-2 max-w-lg mx-auto leading-relaxed font-normal">
+                  <p className="text-sm text-zinc-300 mt-2 max-w-lg mx-auto leading-relaxed font-normal">
                     We have pre-filled your message for <strong className="text-white font-mono">{personalData.email}</strong>. If Gmail didn't open automatically, click below to deliver instantly:
                   </p>
 
@@ -324,7 +324,7 @@ export default function ContactPage() {
                       href={generateGmailLink()}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-sky-900/40 transition-all"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg shadow-purple-950/50 transition-all"
                     >
                       <Mail className="w-5 h-5" />
                       <span>Open in Gmail App</span>
@@ -332,18 +332,18 @@ export default function ContactPage() {
                   </div>
 
                   {/* Message Preview & One-click Copy */}
-                  <div className="mt-6 p-4 rounded-2xl bg-[#091526] border border-sky-300/20 text-left">
+                  <div className="mt-6 p-4 rounded-2xl bg-[#0c0818] border border-purple-300/20 text-left">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-xs font-mono uppercase text-sky-400 tracking-wider">Message Content</span>
+                      <span className="text-xs font-mono uppercase text-purple-400 tracking-wider">Message Content</span>
                       <button
                         onClick={handleCopyFullMessage}
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg liquid-pill text-xs text-slate-200 hover:text-white transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg liquid-pill text-xs text-zinc-200 hover:text-white transition-colors cursor-pointer"
                       >
                         {copiedMessage ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                         <span>{copiedMessage ? 'Copied to Clipboard!' : 'Copy Text'}</span>
                       </button>
                     </div>
-                    <div className="text-xs text-slate-300 font-mono whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto bg-slate-950/50 p-3 rounded-xl border border-white/[0.05]">
+                    <div className="text-xs text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed max-h-36 overflow-y-auto bg-black/50 p-3 rounded-xl border border-white/[0.05]">
                       {lastSubmittedText}
                     </div>
                   </div>
@@ -354,7 +354,7 @@ export default function ContactPage() {
                       setSubmitted(false);
                       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });
                     }}
-                    className="mt-6 text-xs text-sky-400 hover:text-sky-200 underline cursor-pointer"
+                    className="mt-6 text-xs text-purple-400 hover:text-purple-200 underline cursor-pointer"
                   >
                     Write another message
                   </button>
@@ -366,7 +366,7 @@ export default function ContactPage() {
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-200 mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-zinc-200 mb-1.5">
                         Your Name *
                       </label>
                       <input
@@ -375,11 +375,11 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-200 mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-zinc-200 mb-1.5">
                         Your Email *
                       </label>
                       <input
@@ -388,14 +388,14 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-200 mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-zinc-200 mb-1.5">
                         Your Phone Number (optional)
                       </label>
                       <input
@@ -403,11 +403,11 @@ export default function ContactPage() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-mono font-medium text-slate-200 mb-1.5">
+                      <label className="block text-xs font-mono font-medium text-zinc-200 mb-1.5">
                         Subject *
                       </label>
                       <input
@@ -416,13 +416,13 @@ export default function ContactPage() {
                         required
                         value={formData.subject}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 rounded-xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors"
+                        className="w-full px-4 py-3 rounded-xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition-colors"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-medium text-slate-200 mb-1.5">
+                    <label className="block text-xs font-mono font-medium text-zinc-200 mb-1.5">
                       Message *
                     </label>
                     <textarea
@@ -431,7 +431,7 @@ export default function ContactPage() {
                       required
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-[#091526]/85 border border-sky-300/20 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#0c0818]/85 border border-purple-300/20 text-sm text-white placeholder-zinc-400 focus:outline-none focus:border-purple-400 focus:ring-1 focus:ring-purple-400 transition-colors resize-none"
                     />
                   </div>
 
@@ -439,7 +439,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 transition-all duration-300 shadow-[0_0_20px_rgba(56,189,248,0.35)] hover:shadow-[0_0_30px_rgba(56,189,248,0.5)] flex items-center justify-center gap-2 disabled:opacity-50 text-sm cursor-pointer"
+                      className="flex-1 py-3.5 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 hover:from-purple-500 hover:to-indigo-400 transition-all duration-300 shadow-[0_0_20px_rgba(168,85,247,0.35)] hover:shadow-[0_0_30px_rgba(168,85,247,0.5)] flex items-center justify-center gap-2 disabled:opacity-50 text-sm cursor-pointer"
                     >
                       {isSubmitting ? (
                         <span className="inline-flex items-center gap-2">
@@ -475,7 +475,7 @@ export default function ContactPage() {
         {faqsData && faqsData.length > 0 && (
           <div className="mt-20 max-w-4xl mx-auto">
             <div className="text-center mb-10">
-              <span className="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">
+              <span className="text-xs font-mono uppercase tracking-wider text-purple-400 font-semibold">
                 Common Inquiries
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
@@ -493,17 +493,17 @@ export default function ContactPage() {
                   >
                     <button
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-sky-200 transition-colors cursor-pointer"
+                      className="w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-purple-200 transition-colors cursor-pointer"
                     >
                       <span>{faq.question}</span>
                       <ChevronDown
-                        className={`w-4 h-4 text-sky-400 transition-transform ${
+                        className={`w-4 h-4 text-purple-400 transition-transform ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-sky-300/15 pt-3 font-normal">
+                      <div className="px-5 pb-5 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-purple-300/15 pt-3 font-normal">
                         {faq.answer}
                       </div>
                     )}
