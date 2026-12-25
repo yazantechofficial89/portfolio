@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Server, Database, CheckCircle, Snowflake } from 'lucide-react';
+import { Layout, Server, Database, CheckCircle, Snowflake, BadgeCheck, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { personalData } from '../data/portfolioData';
 
 const pillars = [
@@ -130,6 +131,38 @@ export default function About() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Campus Leadership Highlight */}
+        <div className="mt-8 p-6 sm:p-8 rounded-3xl liquid-glass border border-purple-300/25 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <img
+              src="/campuscrew-ambassador.jpg"
+              alt="CampusCrew Official Ambassador - Yazan Gupta"
+              className="w-16 h-20 rounded-xl object-cover border border-purple-300/35 shrink-0 shadow-md"
+              loading="lazy"
+            />
+            <div>
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 mb-1.5">
+                <BadgeCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span>Official Ambassador &bull; UID: 115 530</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white">
+                CampusCrew Ambassador — Echelon Institute Of Technology
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-300 mt-1 font-normal">
+                Officially in the crew, connecting students with tech initiatives and campus communities.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl liquid-pill text-xs sm:text-sm font-semibold text-purple-100 hover:text-white border-purple-300/35 hover:border-purple-300/65 shrink-0 transition-all"
+          >
+            <span>View Ambassador Card</span>
+            <ArrowRight className="w-4 h-4 text-purple-300" />
+          </Link>
         </div>
       </div>
     </section>
