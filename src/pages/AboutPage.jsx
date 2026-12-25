@@ -78,13 +78,13 @@ export default function AboutPage() {
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
               <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-              B.Tech CSE Student &bull; Full-Stack Developer
+              B.Tech CSE Student &bull; Full-Stack Developer &bull; CampusCrew Ambassador
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">
               Hello, I’m <span className="text-gradient">Yazan Gupta</span>
             </h1>
             <p className="mt-5 text-lg sm:text-xl text-zinc-300 leading-relaxed font-normal">
-              I’m a Computer Science student at <strong className="text-white font-semibold">Echelon Institute of Technology</strong>, pursuing a B.Tech in Computer Science from <strong className="text-purple-200 font-semibold font-mono">2024 to 2028</strong>. I’m passionate about technology and full-stack web development, and I enjoy creating applications that are useful, responsive, and easy to use.
+              I’m a Computer Science student at <strong className="text-white font-semibold">Echelon Institute of Technology</strong> (B.Tech <strong className="text-purple-200 font-semibold font-mono">2024–2028</strong>), a Full-Stack MERN Developer, and an <strong className="text-purple-200 font-semibold">Official CampusCrew Ambassador (UID: 115 530)</strong>. I’m passionate about building scalable web applications and empowering student developer communities.
             </p>
           </div>
 

@@ -1,13 +1,13 @@
 export const personalData = {
   name: "Yazan Gupta",
-  title: "Full-Stack Web Developer",
-  tagline: "Computer Science & Data Science student at Echelon Institute of Technology (2024–2028) & Full-Stack MERN Developer.",
+  title: "Full-Stack Web Developer & CampusCrew Ambassador",
+  tagline: "Computer Science & Data Science student at Echelon Institute of Technology (2024–2028), Full-Stack MERN Developer & Official CampusCrew Ambassador.",
   status: "Available for new opportunities",
   location: "Faridabad, Haryana | Remote Worldwide",
   email: "yazangupta89.fullstack@gmail.com",
   phone: "+91 7011906923",
   resumeUrl: "/Yazan_Gupta_Resume.pdf",
-  bio: `I’m a Computer Science & Data Science student at Echelon Institute of Technology, pursuing a B.Tech from 2024 to 2028. I’m passionate about full-stack web development and data science, building responsive, user-friendly applications with practical impact.`,
+  bio: `I’m a Computer Science & Data Science student at Echelon Institute of Technology (2024–2028), Full-Stack MERN Developer, and an Official CampusCrew Ambassador (UID: 115 530). I’m passionate about full-stack web engineering, data science, and building campus tech communities.`,
   detailedStory: `My interest in development has led me to master the MERN stack: MongoDB, Express.js, React, and Node.js along with core programming in Java. I have one year of hands-on experience building and improving web applications. Through this experience, I’ve developed my understanding of frontend development, backend APIs, and database integration.
 
 I enjoy learning by building projects, exploring new technologies, and solving challenges along the way. Each project helps me strengthen my skills and understand how the different parts of a web application work together.`,
@@ -195,6 +195,21 @@ export const projectsData = [
 
 
 export const experienceData = [
+  {
+    period: "2026 - Present",
+    role: "Official CampusCrew Ambassador",
+    company: "CampusCrew — Echelon Institute Of Technology, Faridabad",
+    type: "Campus Leadership & Community",
+    description: "Serving as an Official CampusCrew Ambassador (UID: 115 530) representing Echelon Institute Of Technology, Faridabad. Connecting students with tech communities, campus programs, and collaborative developer initiatives.",
+    highlights: [
+      "Official CampusCrew Ambassador (Credential UID: 115 530)",
+      "Representing Echelon Institute Of Technology, Faridabad in the CampusCrew network",
+      "Onboarding fellow students and organizing peer community engagement initiatives",
+    ],
+    skills: ["Campus Leadership", "Community Building", "Student Outreach", "Public Speaking"],
+    link: "https://ambassador.campuscrew.in",
+    linkText: "CampusCrew Invite Portal",
+  },
   {
     period: "2024 - Present",
     role: "Full-Stack MERN Developer",
