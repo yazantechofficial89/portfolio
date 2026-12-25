@@ -193,32 +193,32 @@ export default function AboutPage() {
                 Quick Profile Overview
               </span>
               <ul className="space-y-3.5 text-xs sm:text-sm text-zinc-300">
-                <li className="flex justify-between items-center pb-2.5 border-b border-purple-300/15">
-                  <span className="text-zinc-400">Experience:</span>
-                  <span className="font-semibold text-purple-200 font-mono">1 Year Hands-On MERN</span>
+                <li className="flex justify-between items-center gap-4 pb-2.5 border-b border-purple-300/15">
+                  <span className="text-zinc-400 shrink-0">Experience:</span>
+                  <span className="font-semibold text-purple-200 font-mono text-right">1 Year Hands-On MERN</span>
                 </li>
-                <li className="flex justify-between items-center pb-2.5 border-b border-purple-300/15">
-                  <span className="text-zinc-400">Primary Stack:</span>
-                  <span className="font-semibold text-white">MongoDB, Express, React, Node</span>
+                <li className="flex justify-between items-start gap-4 pb-2.5 border-b border-purple-300/15">
+                  <span className="text-zinc-400 shrink-0">Primary Stack:</span>
+                  <span className="font-semibold text-white text-right leading-snug">MongoDB, Express, React, Node</span>
                 </li>
-                <li className="flex justify-between items-center pb-2.5 border-b border-purple-300/15">
-                  <span className="text-zinc-400">Key Hobby:</span>
-                  <span className="font-semibold text-emerald-400 font-mono flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                    Stock Market Trading
+                <li className="flex justify-between items-center gap-4 pb-2.5 border-b border-purple-300/15">
+                  <span className="text-zinc-400 shrink-0">Key Hobby:</span>
+                  <span className="font-semibold text-emerald-400 font-mono flex items-center justify-end gap-1.5 text-right">
+                    <TrendingUp className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Stock Market Trading</span>
                   </span>
                 </li>
-                <li className="flex justify-between items-center pb-2.5 border-b border-purple-300/15">
-                  <span className="text-zinc-400">Campus Role:</span>
-                  <span className="font-semibold text-purple-200 font-mono">CampusCrew Ambassador</span>
+                <li className="flex justify-between items-center gap-4 pb-2.5 border-b border-purple-300/15">
+                  <span className="text-zinc-400 shrink-0">Campus Role:</span>
+                  <span className="font-semibold text-purple-200 font-mono text-right">CampusCrew Ambassador</span>
                 </li>
-                <li className="flex justify-between items-center pb-2.5 border-b border-purple-300/15">
-                  <span className="text-zinc-400">Location:</span>
-                  <span className="font-medium text-zinc-200">{personalData.location}</span>
+                <li className="flex justify-between items-start gap-4 pb-2.5 border-b border-purple-300/15">
+                  <span className="text-zinc-400 shrink-0">Location:</span>
+                  <span className="font-medium text-zinc-200 text-right leading-snug">{personalData.location}</span>
                 </li>
-                <li className="flex justify-between items-center">
-                  <span className="text-zinc-400">Status:</span>
-                  <span className="font-semibold text-emerald-400 font-mono">Open to Opportunities</span>
+                <li className="flex justify-between items-center gap-4">
+                  <span className="text-zinc-400 shrink-0">Status:</span>
+                  <span className="font-semibold text-emerald-400 font-mono text-right">Open to Opportunities</span>
                 </li>
               </ul>
             </div>
