@@ -55,7 +55,7 @@ export default function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-400"></span>
               </span>
               <span className="text-xs font-semibold text-purple-100 tracking-wide font-mono">
-                ❄️ WINTER EDITION &bull; {personalData.status}
+                {personalData.status}
               </span>
             </motion.div>
 

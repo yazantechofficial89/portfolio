@@ -56,10 +56,6 @@ export default function Navbar({ snowEnabled = true, onToggleSnow }) {
             <span className="font-extrabold text-lg tracking-tight text-white group-hover:text-purple-200 transition-colors">
               Yazan <span className="text-purple-400">Gupta</span>
             </span>
-            <span className="text-[9px] text-violet-300 tracking-widest font-mono uppercase -mt-0.5 font-bold flex items-center gap-1">
-              <span>❄️</span>
-              <span>WINTER EDITION</span>
-            </span>
           </div>
         </Link>
 

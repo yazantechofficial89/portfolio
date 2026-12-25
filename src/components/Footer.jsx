@@ -31,7 +31,7 @@ export default function Footer() {
                 Yazan <span className="text-purple-400 drop-shadow-[0_0_8px_rgba(168,85,247,0.75)]">Gupta</span>
               </span>
               <p className="text-xs text-purple-100 font-mono font-medium tracking-wide mt-0.5">
-                ❄️ Full-Stack Web Developer &bull; <span className="text-indigo-300 font-bold">Winter Edition</span>
+                Full-Stack Web Developer
               </p>
             </div>
           </Link>
@@ -106,7 +106,7 @@ export default function Footer() {
             <span>&copy; 2026 {personalData.name}. All rights reserved.</span>
           </p>
           <div className="flex items-center gap-3">
-            <span className="text-purple-300 font-bold">❄️ Winter 2026 &bull; CSE '28</span>
+            <span className="text-purple-300 font-bold">B.Tech CSE '28</span>
             <span className="text-zinc-600">&bull;</span>
             <Link
               to="/analytics"
