@@ -28,7 +28,7 @@ export default function FloatingWhatsApp() {
         href={`https://wa.me/${cleanPhone}?text=Hi%20Yazan,%20I%20am%20reaching%20out%20from%20your%20portfolio.`}
         target="_blank"
         rel="noreferrer"
-        className="relative group p-3.5 rounded-full bg-[#121215] border border-emerald-500/40 text-emerald-400 shadow-xl shadow-black/80 hover:shadow-[0_0_25px_rgba(52,211,153,0.3)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center backdrop-blur-xl"
+        className="relative group p-3.5 rounded-full bg-[#091526] border border-emerald-400/45 text-emerald-400 shadow-xl shadow-slate-950/80 hover:shadow-[0_0_25px_rgba(52,211,153,0.35)] hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center backdrop-blur-xl"
         aria-label="Direct message on WhatsApp"
       >
         <span className="absolute -top-1 -right-1 flex h-3 w-3">

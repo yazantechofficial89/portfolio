@@ -8,25 +8,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        gta: {
-          pink: '#ff2a85',
-          amber: '#f59e0b',
-          purple: '#7c3aed',
-          cyan: '#06b6d4',
-          dark: '#07040d',
-          surface: '#0d0718',
+        winter: {
+          ice: '#38bdf8',
+          frost: '#7dd3fc',
+          aurora: '#2dd4bf',
+          indigo: '#818cf8',
+          snow: '#f0f9ff',
+          midnight: '#040a14',
+          surface: '#091526',
         },
         primary: {
-          50: '#fdf2f8',
-          100: '#fce7f3',
-          200: '#fbcfe8',
-          300: '#f9a8d4',
-          400: '#f472b6',
-          500: '#ec4899',
-          600: '#db2777',
-          700: '#be185d',
-          800: '#9d174d',
-          900: '#831843',
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
         }
       },
       fontFamily: {
@@ -35,7 +36,7 @@ export default {
       animation: {
         'gradient': 'gradient 8s linear infinite',
         'float': 'float 3s ease-in-out infinite',
-        'neon-pulse': 'neon-pulse 2.5s ease-in-out infinite',
+        'frost-pulse': 'frost-pulse 2.5s ease-in-out infinite',
       },
       keyframes: {
         gradient: {
@@ -46,9 +47,9 @@ export default {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
         },
-        'neon-pulse': {
-          '0%, 100%': { filter: 'drop-shadow(0 0 16px rgba(255, 42, 133, 0.6))' },
-          '50%': { filter: 'drop-shadow(0 0 6px rgba(255, 42, 133, 0.3))' },
+        'frost-pulse': {
+          '0%, 100%': { filter: 'drop-shadow(0 0 16px rgba(56, 189, 248, 0.6))' },
+          '50%': { filter: 'drop-shadow(0 0 6px rgba(56, 189, 248, 0.3))' },
         }
       }
     },
