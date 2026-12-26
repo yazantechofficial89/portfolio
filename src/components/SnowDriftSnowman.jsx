@@ -1,14 +1,14 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { RotateCcw, Snowflake } from 'lucide-react';
 
 /**
- * Interactive Bottom Snow Drift & Build-a-Snowman Easter Egg
+ * Interactive Bottom Snow Drift & Dual Build-a-Snowman Easter Egg
  * Accumulates falling snow along the bottom viewport edge (Claude-style snow pile).
- * Visitors can sweep their cursor/finger across the drift or click/tap to gather snow
- * and progressively build an animated Midnight-Violet-scarved Snowman!
+ * Visitors can sweep or click/tap the bottom snow drift to gather snow and build
+ * two distinct animated Snowmen side-by-side — with zero UI pill clutter.
  */
 export default function SnowDriftSnowman() {
   const canvasRef = useRef(null);
+  const [hasSnowman, setHasSnowman] = useState(false);
   const stateRef = useRef({
     width: 0,
     height: 170,
@@ -16,137 +16,114 @@ export default function SnowDriftSnowman() {
     binWidth: 5,
     bins: new Float32Array(0),
     maxDriftHeight: 38,
-    progress: 0, // 0 to 100
+    // Combined progress: 0..100 builds Snowman 1, 100..200 builds Snowman 2
+    progress: 0,
     displayProgress: 0,
     flyingClumps: [],
     landingFlakes: [],
     sparkles: [],
     speckles: [],
-    snowmanX: 90,
-    bounceVelocity: 0,
-    bounceOffset: 0,
+    snowman1X: 92,
+    snowman2X: 182,
+    bounce1Vel: 0,
+    bounce1Offset: 0,
+    bounce2Vel: 0,
+    bounce2Offset: 0,
     wavePhase: 0,
-    lastStage: 0,
+    lastStage1: 0,
+    lastStage2: 0,
     lastPointerX: null,
     lastSweepTime: 0,
   });
 
-  const [progressUI, setProgressUI] = useState(0);
-  const [hintDismissed, setHintDismissed] = useState(false);
-  const [snowmanGreeting, setSnowmanGreeting] = useState(false);
-
-  const triggerCelebration = useCallback((s, x, y) => {
-    for (let i = 0; i < 24; i++) {
-      const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.25;
-      const speed = Math.random() * 3.2 + 1.4;
+  const triggerCelebration = useCallback((s, x, y, which = 1) => {
+    for (let i = 0; i < 22; i++) {
+      const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.25;
+      const speed = Math.random() * 3.1 + 1.3;
       s.sparkles.push({
         x,
         y,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed - 1.5,
-        radius: Math.random() * 2.5 + 1.2,
+        radius: Math.random() * 2.4 + 1.1,
         alpha: 1,
         color: i % 3 === 0 ? '#c084fc' : i % 3 === 1 ? '#ffffff' : '#818cf8',
       });
     }
-    s.bounceVelocity = -5.5;
+    if (which === 1) s.bounce1Vel = -5.5;
+    else s.bounce2Vel = -5.5;
   }, []);
 
-  const gatherSnowAt = useCallback(
-    (clientX, amount = 12, clumpCount = 6) => {
-      const s = stateRef.current;
-      if (!s.width || s.progress >= 100) return;
+  const gatherSnowAt = useCallback((clientX, amount = 12, clumpCount = 6) => {
+    const s = stateRef.current;
+    if (!s.width || s.progress >= 200) return;
 
-      const targetX = s.snowmanX;
-      const targetY = s.height - 16 - Math.min(s.progress, 100) * 0.42;
-      const startX = Math.max(20, Math.min(s.width - 20, clientX));
-      const binIdx = Math.floor(startX / s.binWidth);
+    const buildingSecond = s.progress >= 100;
+    const localProg = buildingSecond ? s.progress - 100 : s.progress;
+    const targetX = buildingSecond ? s.snowman2X : s.snowman1X;
+    const targetY = s.height - 16 - Math.min(localProg, 100) * 0.42;
 
-      // Scoop snow from nearby bins smoothly
-      const radiusBins = 7;
-      for (let b = binIdx - radiusBins; b <= binIdx + radiusBins; b++) {
-        if (b >= 0 && b < s.bins.length) {
-          const distFactor = 1 - Math.abs(b - binIdx) / (radiusBins + 1);
-          s.bins[b] = Math.max(3, s.bins[b] - distFactor * 4.5);
-        }
+    const startX = Math.max(20, Math.min(s.width - 20, clientX));
+    const binIdx = Math.floor(startX / s.binWidth);
+
+    // Scoop snow smoothly from nearby drift bins
+    const radiusBins = 7;
+    for (let b = binIdx - radiusBins; b <= binIdx + radiusBins; b++) {
+      if (b >= 0 && b < s.bins.length) {
+        const distFactor = 1 - Math.abs(b - binIdx) / (radiusBins + 1);
+        s.bins[b] = Math.max(3, s.bins[b] - distFactor * 4.5);
       }
+    }
 
-      // Launch flying snow clumps toward snowman mound
-      for (let i = 0; i < clumpCount; i++) {
-        const sx = startX + (Math.random() - 0.5) * 44;
-        const binH = s.bins[Math.min(s.bins.length - 1, Math.max(0, Math.floor(sx / s.binWidth)))] || 10;
-        const sy = s.height - binH * 0.7;
-        s.flyingClumps.push({
-          x: sx,
-          y: sy,
-          startX: sx,
-          startY: sy,
-          targetX: targetX + (Math.random() - 0.5) * 16,
-          targetY: targetY + (Math.random() - 0.5) * 12,
-          t: 0,
-          speed: 0.045 + Math.random() * 0.025,
-          arcHeight: 28 + Math.random() * 26,
-          radius: Math.random() * 3 + 2.5,
-          value: amount / clumpCount,
-        });
-      }
-    },
-    []
-  );
+    // Launch flying snow clumps toward active snowman spot
+    for (let i = 0; i < clumpCount; i++) {
+      const sx = startX + (Math.random() - 0.5) * 44;
+      const binH =
+        s.bins[Math.min(s.bins.length - 1, Math.max(0, Math.floor(sx / s.binWidth)))] || 10;
+      const sy = s.height - binH * 0.7;
+      s.flyingClumps.push({
+        x: sx,
+        y: sy,
+        startX: sx,
+        startY: sy,
+        targetX: targetX + (Math.random() - 0.5) * 16,
+        targetY: targetY + (Math.random() - 0.5) * 12,
+        t: 0,
+        speed: 0.045 + Math.random() * 0.025,
+        arcHeight: 28 + Math.random() * 26,
+        radius: Math.random() * 3 + 2.5,
+        value: amount / clumpCount,
+      });
+    }
+  }, []);
 
   const handleSnowStripClick = (e) => {
     const s = stateRef.current;
-    if (s.progress >= 100) {
-      // Bounce & wave if snowman is already complete
-      s.bounceVelocity = -5.2;
-      triggerCelebration(s, s.snowmanX, s.height - 64);
-      setSnowmanGreeting(true);
-      setTimeout(() => setSnowmanGreeting(false), 2600);
+    if (s.progress >= 200) {
+      // Both snowmen complete: joyful bounce + sparkle celebration
+      triggerCelebration(s, s.snowman1X, s.height - 64, 1);
+      triggerCelebration(s, s.snowman2X, s.height - 56, 2);
       return;
     }
-    setHintDismissed(true);
     gatherSnowAt(e.clientX, 26, 10);
   };
 
   const handleSnowStripMove = (e) => {
     const s = stateRef.current;
-    if (s.progress >= 100) return;
+    if (s.progress >= 200) return;
 
     const now = performance.now();
     if (now - s.lastSweepTime < 55) return;
 
-    const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+    const clientX =
+      e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
     if (clientX == null) return;
 
     if (s.lastPointerX !== null && Math.abs(clientX - s.lastPointerX) < 10) return;
     s.lastPointerX = clientX;
     s.lastSweepTime = now;
 
-    setHintDismissed(true);
     gatherSnowAt(clientX, 6.5, 3);
-  };
-
-  const handleResetSnowman = (e) => {
-    e.stopPropagation();
-    const s = stateRef.current;
-    s.progress = 0;
-    s.displayProgress = 0;
-    s.lastStage = 0;
-    s.flyingClumps = [];
-    s.sparkles = [];
-    setProgressUI(0);
-    setSnowmanGreeting(false);
-
-    // Replenish fresh natural snow drift
-    for (let i = 0; i < s.bins.length; i++) {
-      const x = i * s.binWidth;
-      const baseWave =
-        11 +
-        Math.sin(x * 0.015) * 4.5 +
-        Math.cos(x * 0.042) * 2.5 +
-        Math.sin(x * 0.11) * 1.2;
-      s.bins[i] = Math.max(6, baseWave);
-    }
   };
 
   useEffect(() => {
@@ -171,7 +148,9 @@ export default function SnowDriftSnowman() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(s.dpr, s.dpr);
 
-      s.snowmanX = s.width < 640 ? 64 : 96;
+      s.snowman1X = s.width < 640 ? 54 : 92;
+      s.snowman2X = s.width < 640 ? 124 : 182;
+
       const numBins = Math.ceil(s.width / s.binWidth) + 2;
       const newBins = new Float32Array(numBins);
 
@@ -180,7 +159,6 @@ export default function SnowDriftSnowman() {
           newBins[i] = s.bins[i];
         } else {
           const x = i * s.binWidth;
-          // Natural multi-octave snow ridge starting state
           const wave =
             11 +
             Math.sin(x * 0.014) * 4.8 +
@@ -191,7 +169,7 @@ export default function SnowDriftSnowman() {
       }
       s.bins = newBins;
 
-      // Ambient snowflakes falling into the bottom drift
+      // Ambient snowflakes landing on bottom drift
       const flakeCount = Math.min(Math.max(Math.floor(s.width / 22), 24), 65);
       s.landingFlakes = Array.from({ length: flakeCount }, () => ({
         x: Math.random() * s.width,
@@ -202,7 +180,7 @@ export default function SnowDriftSnowman() {
         alpha: Math.random() * 0.55 + 0.35,
       }));
 
-      // Decorative frost grain speckles for textured snow look
+      // Frost grain speckles inside drift
       s.speckles = Array.from({ length: Math.floor(s.width / 8) }, () => ({
         x: Math.random() * s.width,
         offsetY: Math.random() * 10 + 2,
@@ -211,13 +189,15 @@ export default function SnowDriftSnowman() {
       }));
     };
 
-    const drawSnowman = (cx, baseY, prog, bounceY, waveAngle) => {
+    const drawSnowman = (cx, baseY, prog, bounceY, waveAngle, variant = 1) => {
       if (prog <= 1) return;
 
       const stage = prog >= 100 ? 4 : prog >= 75 ? 3 : prog >= 50 ? 2 : prog >= 25 ? 1 : 0;
+      const sizeScale = variant === 2 ? 0.88 : 1.0;
 
       ctx.save();
       ctx.translate(cx, baseY + bounceY);
+      ctx.scale(sizeScale, sizeScale);
 
       // Soft snowy mound / pedestal
       if (stage === 0) {
@@ -233,9 +213,6 @@ export default function SnowDriftSnowman() {
         return;
       }
 
-      // Stage 1+: Bottom Snowball
-      const r1 = 21 * Math.min(1, 0.7 + (prog - 20) * 0.04);
-      const y1 = -r1 * 0.78;
       const drawBall = (bx, by, br) => {
         ctx.save();
         ctx.shadowColor = 'rgba(168, 85, 247, 0.25)';
@@ -251,39 +228,44 @@ export default function SnowDriftSnowman() {
         ctx.restore();
       };
 
+      // Stage 1+: Bottom Snowball
+      const r1 = 21 * Math.min(1, 0.7 + (prog - 20) * 0.04);
+      const y1 = -r1 * 0.78;
       drawBall(0, y1, r1);
 
-      // Stage 2+: Middle Torso Snowball + Buttons
+      // Stage 2+: Torso, Twig Arms & Buttons
       if (stage >= 2) {
         const r2 = 15.5;
         const y2 = y1 - r1 * 0.85 - r2 * 0.65;
 
-        // Twig Arms (waving if stage 4!)
         ctx.save();
         ctx.strokeStyle = '#6b4226';
         ctx.lineWidth = 2.4;
         ctx.lineCap = 'round';
+
+        const leftWave = variant === 2 && stage === 4 ? Math.sin(waveAngle * 1.8 + 1.2) * 5 - 6 : Math.sin(waveAngle) * 3;
+        const rightWave = variant === 1 && stage === 4 ? Math.sin(waveAngle * 1.8) * 6 - 7 : Math.sin(waveAngle + 0.8) * 2.5;
+
         // Left twig arm
         ctx.beginPath();
         ctx.moveTo(-r2 * 0.82, y2 - 1);
-        ctx.lineTo(-r2 - 12, y2 - 9 + Math.sin(waveAngle) * 3);
-        ctx.moveTo(-r2 - 8, y2 - 6 + Math.sin(waveAngle) * 2);
-        ctx.lineTo(-r2 - 13, y2 - 14 + Math.sin(waveAngle) * 3);
+        ctx.lineTo(-r2 - 12, y2 - 9 + leftWave);
+        ctx.moveTo(-r2 - 8, y2 - 6 + leftWave * 0.7);
+        ctx.lineTo(-r2 - 13, y2 - 14 + leftWave);
         ctx.stroke();
 
-        // Right twig arm (cheerful wave when complete!)
-        const rightLift = stage === 4 ? Math.sin(waveAngle * 1.8) * 6 - 7 : 0;
+        // Right twig arm
         ctx.beginPath();
         ctx.moveTo(r2 * 0.82, y2 - 1);
-        ctx.lineTo(r2 + 13, y2 - 8 + rightLift);
-        ctx.moveTo(r2 + 8, y2 - 5 + rightLift * 0.6);
-        ctx.lineTo(r2 + 14, y2 - 14 + rightLift);
+        ctx.lineTo(r2 + 13, y2 - 8 + rightWave);
+        ctx.moveTo(r2 + 8, y2 - 5 + rightWave * 0.6);
+        ctx.lineTo(r2 + 14, y2 - 14 + rightWave);
         ctx.stroke();
         ctx.restore();
 
         drawBall(0, y2, r2);
 
-        // Obsidian / Coal Buttons
+        // Buttons
         ctx.fillStyle = '#1e1b4b';
         [-4.5, 2, 8.5].forEach((offsetY) => {
           ctx.beginPath();
@@ -291,13 +273,13 @@ export default function SnowDriftSnowman() {
           ctx.fill();
         });
 
-        // Stage 3+: Head + Face (Eyes + Carrot Nose)
+        // Stage 3+: Head, Rosy Cheeks, Eyes & Carrot Nose
         if (stage >= 3) {
           const r3 = 11.5;
           const y3 = y2 - r2 * 0.82 - r3 * 0.65;
           drawBall(0, y3, r3);
 
-          // Rosy winter cheeks
+          // Rosy cheeks
           ctx.fillStyle = 'rgba(244, 114, 182, 0.35)';
           ctx.beginPath();
           ctx.arc(-5.5, y3 + 1.5, 2.1, 0, Math.PI * 2);
@@ -311,23 +293,29 @@ export default function SnowDriftSnowman() {
           ctx.arc(4, y3 - 2.2, 1.6, 0, Math.PI * 2);
           ctx.fill();
 
-          // Tiny white eye glint
+          // Eye glints
           ctx.fillStyle = '#ffffff';
           ctx.beginPath();
           ctx.arc(-4.5, y3 - 2.7, 0.55, 0, Math.PI * 2);
           ctx.arc(3.5, y3 - 2.7, 0.55, 0, Math.PI * 2);
           ctx.fill();
 
-          // Orange Carrot Nose
+          // Carrot Nose (faces slightly toward buddy!)
           ctx.fillStyle = '#f97316';
           ctx.beginPath();
-          ctx.moveTo(0, y3 - 0.5);
-          ctx.lineTo(9.5, y3 + 1.6);
-          ctx.lineTo(0, y3 + 2.8);
+          if (variant === 2) {
+            ctx.moveTo(0, y3 - 0.5);
+            ctx.lineTo(-9.5, y3 + 1.6);
+            ctx.lineTo(0, y3 + 2.8);
+          } else {
+            ctx.moveTo(0, y3 - 0.5);
+            ctx.lineTo(9.5, y3 + 1.6);
+            ctx.lineTo(0, y3 + 2.8);
+          }
           ctx.closePath();
           ctx.fill();
 
-          // Cute Smile Dots
+          // Smile dots
           ctx.fillStyle = '#1e1b4b';
           [-3.2, -1.2, 1.2, 3.2].forEach((sx, idx) => {
             const sy = idx === 0 || idx === 3 ? 4.4 : 5.3;
@@ -336,24 +324,33 @@ export default function SnowDriftSnowman() {
             ctx.fill();
           });
 
-          // Stage 4: Festive Midnight Violet Scarf & Top Hat!
+          // Stage 4: Scarf & Hat (distinct style for Snowman 1 vs Snowman 2!)
           if (stage >= 4) {
             const neckY = y3 + r3 * 0.72;
+            const scarfMain = variant === 2 ? '#6366f1' : '#a855f7';
+            const scarfTail = variant === 2 ? '#4f46e5' : '#9333ea';
 
-            // Fluttering scarf tail
+            // Scarf tail
             ctx.save();
-            ctx.fillStyle = '#9333ea';
+            ctx.fillStyle = scarfTail;
             ctx.beginPath();
-            ctx.moveTo(4, neckY);
-            ctx.quadraticCurveTo(13, neckY + 7 + Math.sin(waveAngle * 1.4) * 2, 11, neckY + 16);
-            ctx.lineTo(4.5, neckY + 15);
-            ctx.quadraticCurveTo(6, neckY + 6, 0, neckY + 2);
+            if (variant === 2) {
+              ctx.moveTo(-4, neckY);
+              ctx.quadraticCurveTo(-13, neckY + 7 + Math.sin(waveAngle * 1.4) * 2, -11, neckY + 16);
+              ctx.lineTo(-4.5, neckY + 15);
+              ctx.quadraticCurveTo(-6, neckY + 6, 0, neckY + 2);
+            } else {
+              ctx.moveTo(4, neckY);
+              ctx.quadraticCurveTo(13, neckY + 7 + Math.sin(waveAngle * 1.4) * 2, 11, neckY + 16);
+              ctx.lineTo(4.5, neckY + 15);
+              ctx.quadraticCurveTo(6, neckY + 6, 0, neckY + 2);
+            }
             ctx.closePath();
             ctx.fill();
             ctx.restore();
 
-            // Scarf collar wrap
-            ctx.fillStyle = '#a855f7';
+            // Scarf wrap
+            ctx.fillStyle = scarfMain;
             ctx.beginPath();
             ctx.roundRect(-10.5, neckY - 2.5, 21, 5.2, 2.6);
             ctx.fill();
@@ -361,20 +358,36 @@ export default function SnowDriftSnowman() {
             ctx.lineWidth = 0.7;
             ctx.stroke();
 
-            // Sleek Top Hat
             const hatY = y3 - r3 + 2;
-            // Hat brim
-            ctx.fillStyle = '#090612';
-            ctx.beginPath();
-            ctx.roundRect(-13.5, hatY - 2.5, 27, 4, 2);
-            ctx.fill();
-            // Hat crown
-            ctx.beginPath();
-            ctx.roundRect(-9, hatY - 14.5, 18, 12.5, [2.5, 2.5, 0, 0]);
-            ctx.fill();
-            // Violet ribbon band on hat
-            ctx.fillStyle = '#a855f7';
-            ctx.fillRect(-9, hatY - 5.5, 18, 3);
+            if (variant === 1) {
+              // Sleek Top Hat for Snowman 1
+              ctx.fillStyle = '#090612';
+              ctx.beginPath();
+              ctx.roundRect(-13.5, hatY - 2.5, 27, 4, 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.roundRect(-9, hatY - 14.5, 18, 12.5, [2.5, 2.5, 0, 0]);
+              ctx.fill();
+              ctx.fillStyle = '#a855f7';
+              ctx.fillRect(-9, hatY - 5.5, 18, 3);
+            } else {
+              // Cozy Indigo Knit Beanie with White Pom-Pom for Snowman 2
+              ctx.fillStyle = '#4f46e5';
+              ctx.beginPath();
+              ctx.arc(0, hatY - 1, 10.2, Math.PI, 0);
+              ctx.closePath();
+              ctx.fill();
+              // Beanie ribbed cuff
+              ctx.fillStyle = '#818cf8';
+              ctx.beginPath();
+              ctx.roundRect(-11.2, hatY - 3, 22.4, 4.5, 2.2);
+              ctx.fill();
+              // White fluffy pom-pom
+              ctx.fillStyle = '#ffffff';
+              ctx.beginPath();
+              ctx.arc(0, hatY - 12.5, 3.6, 0, Math.PI * 2);
+              ctx.fill();
+            }
           }
         }
       }
@@ -383,23 +396,32 @@ export default function SnowDriftSnowman() {
     };
 
     const render = () => {
-      // Smooth UI progress lerp
       s.displayProgress += (s.progress - s.displayProgress) * 0.14;
       s.wavePhase += 0.045;
 
-      // Spring bounce physics
-      if (s.bounceOffset !== 0 || s.bounceVelocity !== 0) {
-        s.bounceOffset += s.bounceVelocity;
-        s.bounceVelocity += 0.48;
-        if (s.bounceOffset > 0) {
-          s.bounceOffset = 0;
-          s.bounceVelocity = 0;
+      // Spring bounce physics for Snowman 1
+      if (s.bounce1Offset !== 0 || s.bounce1Vel !== 0) {
+        s.bounce1Offset += s.bounce1Vel;
+        s.bounce1Vel += 0.48;
+        if (s.bounce1Offset > 0) {
+          s.bounce1Offset = 0;
+          s.bounce1Vel = 0;
+        }
+      }
+
+      // Spring bounce physics for Snowman 2
+      if (s.bounce2Offset !== 0 || s.bounce2Vel !== 0) {
+        s.bounce2Offset += s.bounce2Vel;
+        s.bounce2Vel += 0.48;
+        if (s.bounce2Offset > 0) {
+          s.bounce2Offset = 0;
+          s.bounce2Vel = 0;
         }
       }
 
       ctx.clearRect(0, 0, s.width, s.height);
 
-      // 1. Update & draw ambient flakes landing on the snow drift
+      // 1. Falling snowflakes landing into drift
       for (let i = 0; i < s.landingFlakes.length; i++) {
         const f = s.landingFlakes[i];
         f.swayPhase += 0.03;
@@ -413,7 +435,6 @@ export default function SnowDriftSnowman() {
         const surfaceY = s.height - s.bins[binIdx];
 
         if (f.y >= surfaceY) {
-          // Deposit snow smoothly onto bin & neighbors
           for (let k = -2; k <= 2; k++) {
             const ni = binIdx + k;
             if (ni >= 0 && ni < s.bins.length) {
@@ -433,12 +454,11 @@ export default function SnowDriftSnowman() {
       }
       ctx.globalAlpha = 1;
 
-      // Subtle smoothing pass so the snow drift looks organic & curved
       for (let i = 1; i < s.bins.length - 1; i++) {
         s.bins[i] = s.bins[i] * 0.96 + ((s.bins[i - 1] + s.bins[i + 1]) * 0.5) * 0.04;
       }
 
-      // 2. Draw Claude-style Bottom Accumulated Snow Drift
+      // 2. Accumulated Snow Drift Ridge
       if (s.bins.length > 2) {
         ctx.save();
         ctx.beginPath();
@@ -458,7 +478,6 @@ export default function SnowDriftSnowman() {
         ctx.lineTo(s.width, s.height);
         ctx.closePath();
 
-        // Crisp frosted snow gradient
         const snowGrad = ctx.createLinearGradient(0, s.height - s.maxDriftHeight, 0, s.height);
         snowGrad.addColorStop(0, '#ffffff');
         snowGrad.addColorStop(0.45, '#f1f5f9');
@@ -469,12 +488,10 @@ export default function SnowDriftSnowman() {
         ctx.shadowOffsetY = -2;
         ctx.fill();
 
-        // Soft frost top rim highlight
         ctx.lineWidth = 1.2;
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
         ctx.stroke();
 
-        // Clip snow texture speckles inside drift
         ctx.clip();
         for (let i = 0; i < s.speckles.length; i++) {
           const sp = s.speckles[i];
@@ -490,28 +507,43 @@ export default function SnowDriftSnowman() {
         ctx.restore();
       }
 
-      // 3. Draw the Progressive Snowman on the snow drift
-      const snowmanBin = Math.min(s.bins.length - 1, Math.max(0, Math.floor(s.snowmanX / s.binWidth)));
-      const snowmanBaseY = s.height - Math.max(8, (s.bins[snowmanBin] || 12) * 0.72);
-      drawSnowman(s.snowmanX, snowmanBaseY, s.displayProgress, s.bounceOffset, s.wavePhase);
+      // 3. Draw Snowman 1 (progress 0..100) and Snowman 2 (progress 100..200)
+      const bin1 = Math.min(s.bins.length - 1, Math.max(0, Math.floor(s.snowman1X / s.binWidth)));
+      const base1Y = s.height - Math.max(8, (s.bins[bin1] || 12) * 0.72);
+      const prog1 = Math.min(100, s.displayProgress);
+      drawSnowman(s.snowman1X, base1Y, prog1, s.bounce1Offset, s.wavePhase, 1);
 
-      // 4. Update & Draw Flying Snow Clumps gathered toward Snowman
+      const bin2 = Math.min(s.bins.length - 1, Math.max(0, Math.floor(s.snowman2X / s.binWidth)));
+      const base2Y = s.height - Math.max(8, (s.bins[bin2] || 12) * 0.72);
+      const prog2 = Math.max(0, Math.min(100, s.displayProgress - 100));
+      drawSnowman(s.snowman2X, base2Y, prog2, s.bounce2Offset, s.wavePhase, 2);
+
+      // 4. Flying Snow Clumps
       for (let i = s.flyingClumps.length - 1; i >= 0; i--) {
         const c = s.flyingClumps[i];
         c.t += c.speed;
 
         if (c.t >= 1) {
-          s.progress = Math.min(100, s.progress + c.value);
-          const rounded = Math.round(s.progress);
-          setProgressUI((prev) => (prev !== rounded ? rounded : prev));
+          s.progress = Math.min(200, s.progress + c.value);
 
-          const newStage =
-            s.progress >= 100 ? 4 : s.progress >= 75 ? 3 : s.progress >= 50 ? 2 : s.progress >= 25 ? 1 : 0;
-          if (newStage > s.lastStage) {
-            s.lastStage = newStage;
-            s.bounceVelocity = -4.2;
-            if (newStage === 4) {
-              triggerCelebration(s, s.snowmanX, snowmanBaseY - 46);
+          const p1 = Math.min(100, s.progress);
+          const stage1 = p1 >= 100 ? 4 : p1 >= 75 ? 3 : p1 >= 50 ? 2 : p1 >= 25 ? 1 : 0;
+          if (stage1 > s.lastStage1) {
+            s.lastStage1 = stage1;
+            s.bounce1Vel = -4.2;
+            if (stage1 === 1) setHasSnowman(true);
+            if (stage1 === 4) {
+              triggerCelebration(s, s.snowman1X, base1Y - 46, 1);
+            }
+          }
+
+          const p2 = Math.max(0, s.progress - 100);
+          const stage2 = p2 >= 100 ? 4 : p2 >= 75 ? 3 : p2 >= 50 ? 2 : p2 >= 25 ? 1 : 0;
+          if (stage2 > s.lastStage2) {
+            s.lastStage2 = stage2;
+            s.bounce2Vel = -4.2;
+            if (stage2 === 4) {
+              triggerCelebration(s, s.snowman2X, base2Y - 42, 2);
             }
           }
 
@@ -533,7 +565,7 @@ export default function SnowDriftSnowman() {
         ctx.shadowBlur = 0;
       }
 
-      // 5. Celebration Frost Sparkles
+      // 5. Celebration Sparkles
       for (let i = s.sparkles.length - 1; i >= 0; i--) {
         const sp = s.sparkles[i];
         sp.x += sp.vx;
@@ -567,10 +599,10 @@ export default function SnowDriftSnowman() {
 
   return (
     <div className="fixed bottom-0 inset-x-0 h-[170px] z-30 pointer-events-none select-none">
-      {/* Canvas Layer for Accumulated Drift & Snowman */}
+      {/* Canvas Layer for Accumulated Drift & 2 Snowmen */}
       <canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />
 
-      {/* Interactive Bottom Snow Strip (Sweep or Click to Gather Snow) */}
+      {/* Clean Interactive Bottom Snow Strip (Sweep or Click to Build 2 Snowmen) */}
       <div
         role="button"
         tabIndex={0}
@@ -583,67 +615,18 @@ export default function SnowDriftSnowman() {
             handleSnowStripClick({ clientX: window.innerWidth * 0.5 });
           }
         }}
-        aria-label={
-          progressUI >= 100
-            ? 'Snowman complete! Click to wave hello'
-            : `Gather fallen snow to build a snowman (${progressUI}% complete)`
-        }
-        className="absolute bottom-0 inset-x-0 h-11 pointer-events-auto cursor-pointer group"
+        aria-label="Gather fallen snow to build two snowmen"
+        className="absolute bottom-0 inset-x-0 h-12 pointer-events-auto cursor-pointer"
       />
 
-      {/* Interactive Snowman Click Area once built */}
-      {progressUI >= 25 && (
+      {/* Interactive Hit Area Over Built Snowmen */}
+      {hasSnowman && (
         <div
           onClick={handleSnowStripClick}
-          className="absolute bottom-2 left-4 sm:left-12 w-24 h-28 pointer-events-auto cursor-pointer"
-          title={progressUI >= 100 ? 'Click Snowman to wave!' : 'Keep gathering snow!'}
+          className="absolute bottom-2 left-4 sm:left-10 w-44 sm:w-52 h-28 pointer-events-auto cursor-pointer"
+          aria-hidden="true"
         />
       )}
-
-      {/* Subtle Frosted Progress / Hint / Rebuild Pill (Right of Snowman, clear of WhatsApp button) */}
-      <div className="absolute bottom-10 left-28 sm:left-36 flex items-center gap-2 pointer-events-auto">
-        {progressUI > 0 && progressUI < 100 && (
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0c0818]/90 border border-purple-300/35 text-[11px] font-mono text-purple-100 backdrop-blur-md shadow-lg">
-            <span>⛄</span>
-            <span>{progressUI}%</span>
-          </div>
-        )}
-
-        {progressUI === 0 && !hintDismissed && (
-          <button
-            type="button"
-            onClick={() => {
-              setHintDismissed(true);
-              gatherSnowAt(window.innerWidth * 0.35, 30, 12);
-            }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0c0818]/85 hover:bg-[#140d29] border border-purple-300/30 hover:border-purple-300/60 text-[11px] font-mono text-purple-100 backdrop-blur-md shadow-lg transition-all cursor-pointer opacity-85 hover:opacity-100 -ml-24 sm:-ml-28"
-            title="Swipe or click the snow pile below to build a Snowman!"
-          >
-            <Snowflake className="w-3 h-3 text-purple-300" />
-            <span>Gather snow &rarr; ⛄</span>
-          </button>
-        )}
-
-        {progressUI >= 100 && (
-          <div className="inline-flex items-center gap-1.5">
-            {snowmanGreeting && (
-              <span className="px-2.5 py-1 rounded-full bg-[#0c0818]/95 border border-purple-300/40 text-[11px] font-mono text-purple-100 backdrop-blur-md shadow-lg animate-bounce">
-                ⛄ Happy Holidays!
-              </span>
-            )}
-            <button
-              type="button"
-              onClick={handleResetSnowman}
-              title="Melt & Rebuild Snowman"
-              aria-label="Melt and rebuild snowman"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#0c0818]/80 hover:bg-[#140d29] border border-purple-300/25 hover:border-purple-300/60 text-[10px] font-mono text-purple-200 hover:text-white backdrop-blur-md shadow-md transition-all cursor-pointer"
-            >
-              <RotateCcw className="w-3 h-3" />
-              <span>Rebuild</span>
-            </button>
-          </div>
-        )}
-      </div>
     </div>
   );
 }
