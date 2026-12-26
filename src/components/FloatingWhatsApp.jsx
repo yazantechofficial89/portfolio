@@ -9,7 +9,7 @@ export default function FloatingWhatsApp() {
   return (
     <aside
       aria-label="Contact options"
-      className="fixed bottom-6 right-6 z-40 flex items-center gap-3"
+      className="fixed bottom-9 right-6 z-40 flex items-center gap-3"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

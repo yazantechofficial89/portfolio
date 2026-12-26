@@ -10,7 +10,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative z-20 bg-[#090612]/95 backdrop-blur-2xl border-t border-purple-300/30 shadow-[0_-15px_40px_rgba(168,85,247,0.12)] pt-12 pb-8">
+    <footer className="relative z-20 bg-[#090612]/95 backdrop-blur-2xl border-t border-purple-300/30 shadow-[0_-15px_40px_rgba(168,85,247,0.12)] pt-12 pb-16">
       {/* Glowing Ice Crystal Top Accent Bar */}
       <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-indigo-400 shadow-[0_0_16px_rgba(168,85,247,0.85)]" />
 

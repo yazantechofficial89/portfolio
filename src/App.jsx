@@ -6,6 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import VisitorTracker from './components/VisitorTracker';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Snowfall from './components/Snowfall';
+import SnowDriftSnowman from './components/SnowDriftSnowman';
 
 // Eager load Home for instant First Contentful Paint
 import Home from './pages/Home';
@@ -54,6 +55,7 @@ export default function App() {
           </Suspense>
         </main>
         <Footer />
+        <SnowDriftSnowman />
         <FloatingWhatsApp />
       </div>
     </BrowserRouter>
