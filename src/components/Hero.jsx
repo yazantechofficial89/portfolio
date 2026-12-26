@@ -132,7 +132,7 @@ export default function Hero() {
               </button>
             </motion.div>
 
-            {/* Social Links & Location */}
+            {/* Social Links */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -178,9 +178,6 @@ export default function Hero() {
                   <WhatsApp className="w-4 h-4 fill-current" />
                 </a>
               </div>
-              <span className="text-xs text-zinc-400 font-mono hidden sm:inline">
-                📍 {personalData.location}
-              </span>
             </motion.div>
           </div>
 
