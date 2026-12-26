@@ -27,9 +27,9 @@
 
 ## 🌟 Overview
 
-Official portfolio website of **Yazan Gupta**, Full-Stack Web Developer and B.Tech Computer Science & Data Science student at Echelon Institute of Technology (2024–2028). 
+Official portfolio website of **Yazan Gupta**, Full-Stack Web Developer, Official **CampusCrew Ambassador (UID: 115 530)**, and B.Tech Computer Science & Data Science student at Echelon Institute of Technology (2024–2028). 
 
-Engineered with a **Liquid-Glass Obsidian** aesthetic, dynamic 2D canvas starlight physics, and serverless microservices backed by **MongoDB Atlas**.
+Engineered with a **Midnight Violet & Ice Frost** winter aesthetic, dynamic 2D canvas snowfall & interactive snowman physics, and serverless microservices backed by **MongoDB Atlas**.
 
 ---
 
@@ -44,7 +44,7 @@ Engineered with a **Liquid-Glass Obsidian** aesthetic, dynamic 2D canvas starlig
 | **Motion & Micro-Interactions** | **Framer Motion 14** (`v14.2.0`) | Smooth spring transitions, scroll reveals, and modal animations |
 | **Backend & Microservices** | **Node.js + Vercel Serverless** | Serverless API routes (`/api/projects`, `/api/download-resume`, etc.) |
 | **Database & Analytics** | **MongoDB Atlas & Mongoose** | Dynamic project caching and live resume download telemetry |
-| **Visual Effects Engine** | **HTML5 2D Canvas** | 60fps ambient starlight, shooting meteors, and particle physics |
+| **Visual Effects Engine** | **HTML5 2D Canvas** | 60fps multi-layer winter snowfall, aurora mist, and interactive snowman drift physics |
 | **SEO & Standards** | **Schema.org JSON-LD** | Google Knowledge Graph entity mapping and Rich Sitelinks |
 
 ---
@@ -52,7 +52,7 @@ Engineered with a **Liquid-Glass Obsidian** aesthetic, dynamic 2D canvas starlig
 ## 📄 Pages & Architecture
 
 - 🏠 **Home (`/`)**: Hero banner with 3D YG brand emblem, live availability indicator, quick stats, and featured projects.
-- 👨‍💻 **About (`/about`)**: Background journey, academic records, core competencies, and dedicated **Hobbies & Interests** (featuring active Stock Market Trading with Bull vs Bear artwork).
+- 👨‍💻 **About (`/about`)**: Background journey, academic records, **CampusCrew Official Ambassador (UID: 115 530)** spotlight, core competencies, and dedicated **Hobbies & Interests** (featuring active Stock Market Trading with Bull vs Bear artwork).
 - ⚡ **Skills (`/skills`)**: Categorized technical skills matrix covering Frontend, Backend, Database, Cloud & DevOps, and Core CS.
 - 💼 **Projects (`/projects`)**: Production project showcase highlighting **SevaSetu** with live image carousels, feature checklists, and live links.
 - 📜 **Certifications (`/certifications`)**: Interactive certificate gallery with full-resolution credential inspection modals.
