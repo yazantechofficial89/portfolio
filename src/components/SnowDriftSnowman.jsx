@@ -21,6 +21,7 @@ export default function SnowDriftSnowman() {
     displayProgress: 0,
     flyingClumps: [],
     landingFlakes: [],
+    meltFlakes: [],
     sparkles: [],
     speckles: [],
     snowman1X: 92,
@@ -32,6 +33,7 @@ export default function SnowDriftSnowman() {
     wavePhase: 0,
     lastStage1: 0,
     lastStage2: 0,
+    postCompleteTaps: 0,
     lastPointerX: null,
     lastSweepTime: 0,
   });
@@ -56,7 +58,7 @@ export default function SnowDriftSnowman() {
 
   const gatherSnowAt = useCallback((clientX, amount = 12, clumpCount = 6) => {
     const s = stateRef.current;
-    if (!s.width || s.progress >= 200) return;
+    if (!s.width || s.progress >= 200 || (s.progress === 0 && s.displayProgress > 12)) return;
 
     const buildingSecond = s.progress >= 100;
     const localProg = buildingSecond ? s.progress - 100 : s.progress;
@@ -97,10 +99,44 @@ export default function SnowDriftSnowman() {
     }
   }, []);
 
+  const meltSnowmenBackToSnow = useCallback((s) => {
+    // Spawn fluffy snow shower bursting from both snowmen back into the drift
+    const origins = [
+      { x: s.snowman1X, topOffset: 48 },
+      { x: s.snowman2X, topOffset: 42 },
+    ];
+    for (const orig of origins) {
+      for (let i = 0; i < 24; i++) {
+        const angle = -Math.PI * Math.random(); // Upward/sideways arc before falling
+        const speed = Math.random() * 2.8 + 1.2;
+        s.meltFlakes.push({
+          x: orig.x + (Math.random() - 0.5) * 26,
+          y: s.height - 16 - Math.random() * orig.topOffset,
+          vx: Math.cos(angle) * speed * (Math.random() < 0.5 ? 1.6 : 1),
+          vy: Math.sin(angle) * speed - 0.8,
+          radius: Math.random() * 3.2 + 2.0,
+          alpha: 0.95,
+        });
+      }
+    }
+
+    s.progress = 0;
+    s.lastStage1 = 0;
+    s.lastStage2 = 0;
+    s.postCompleteTaps = 0;
+    s.flyingClumps = [];
+    setHasSnowman(false);
+  }, []);
+
   const handleSnowStripClick = (e) => {
     const s = stateRef.current;
     if (s.progress >= 200) {
-      // Both snowmen complete: joyful bounce + sparkle celebration
+      s.postCompleteTaps += 1;
+      if (s.postCompleteTaps >= 3) {
+        meltSnowmenBackToSnow(s);
+        return;
+      }
+      // Tap 1 & Tap 2: joyful bounce + sparkle celebration
       triggerCelebration(s, s.snowman1X, s.height - 64, 1);
       triggerCelebration(s, s.snowman2X, s.height - 56, 2);
       return;
@@ -565,7 +601,37 @@ export default function SnowDriftSnowman() {
         ctx.shadowBlur = 0;
       }
 
-      // 5. Celebration Sparkles
+      // 5. Melt Flakes returning from Snowmen back into Bottom Drift
+      for (let i = s.meltFlakes.length - 1; i >= 0; i--) {
+        const mf = s.meltFlakes[i];
+        mf.x += mf.vx;
+        mf.y += mf.vy;
+        mf.vy += 0.14;
+
+        const bIdx = Math.min(s.bins.length - 1, Math.max(0, Math.floor(mf.x / s.binWidth)));
+        const surfY = s.height - (s.bins[bIdx] || 10);
+
+        if (mf.y >= surfY) {
+          for (let k = -3; k <= 3; k++) {
+            const ni = bIdx + k;
+            if (ni >= 0 && ni < s.bins.length) {
+              const weight = 1 - Math.abs(k) * 0.22;
+              s.bins[ni] = Math.min(s.maxDriftHeight, s.bins[ni] + 0.9 * weight);
+            }
+          }
+          s.meltFlakes.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(mf.x, mf.y, mf.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.globalAlpha = mf.alpha;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 6. Celebration Sparkles
       for (let i = s.sparkles.length - 1; i >= 0; i--) {
         const sp = s.sparkles[i];
         sp.x += sp.vx;
