@@ -13,7 +13,6 @@ import {
   MessageSquare,
   Users,
   Target,
-  Snowflake,
   ArrowRight,
   ExternalLink,
   Workflow,
@@ -71,7 +70,6 @@ export default function SkillsPage() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
-            <Snowflake className="w-3.5 h-3.5 text-purple-400" />
             Technical Stack &amp; Architecture
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
@@ -173,7 +171,7 @@ export default function SkillsPage() {
                 Users: Users,
                 Target: Target,
               };
-              const IconComp = iconMap[val.icon] || Snowflake;
+              const IconComp = iconMap[val.icon] || Target;
 
               return (
                 <div

@@ -139,7 +139,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="mt-8 flex items-center gap-4 text-zinc-400"
             >
-              <span className="text-xs uppercase tracking-wider font-mono text-purple-300 font-semibold">❄️ Connect:</span>
+              <span className="text-xs uppercase tracking-wider font-mono text-purple-300 font-semibold">Connect:</span>
               <div className="flex items-center gap-2">
                 <a
                   href={personalData.socials.github}
@@ -209,7 +209,6 @@ export default function Hero() {
                     />
                     <span className="font-medium">Yazan Gupta</span>
                   </Link>
-                  <span className="text-purple-300 font-bold tracking-wider">❄️ MIDNIGHT &bull; 2026</span>
                 </div>
 
                 {/* Center 3D YG Logo Display with Slow Continuous 3D Spin (Honors Reduced Motion) */}

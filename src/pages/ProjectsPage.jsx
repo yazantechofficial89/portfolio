@@ -92,7 +92,7 @@ export default function ProjectsPage() {
         {/* Header */}
         <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono tracking-wider uppercase mb-3">
-            ❄️ Portfolio Work
+            Portfolio Work
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             Featured <span className="text-gradient">Projects &amp; Products</span>

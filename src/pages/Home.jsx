@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Code2,
-  Snowflake,
   Layers,
   ChevronRight,
   Star,
@@ -67,8 +66,7 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono tracking-wider uppercase mb-3">
-                <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-                ❄️ Meet The Developer
+                Meet The Developer
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Crafting robust applications with <span className="text-gradient">modern engineering</span>
@@ -125,7 +123,7 @@ export default function Home() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono tracking-wider uppercase mb-3">
-                ❄️ Selected Work
+                Selected Work
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
                 Featured <span className="text-gradient">Projects</span>
@@ -237,8 +235,7 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono font-medium uppercase mb-3">
-                  <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-                  ❄️ Full-Stack Architecture
+                  Full-Stack Architecture
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
                   Engineered with Modern Technologies &amp; Clean Patterns
@@ -272,8 +269,7 @@ export default function Home() {
       <section className="py-24 relative overflow-hidden text-center bg-transparent border-t border-purple-300/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono font-medium mb-4">
-            <Snowflake className="w-4 h-4 text-purple-400" />
-            ❄️ Let's Collaborate
+            Let's Collaborate
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
             Have a project in mind or looking to hire?

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Server, Database, CheckCircle, Snowflake, BadgeCheck, ArrowRight } from 'lucide-react';
+import { Layout, Server, Database, CheckCircle, BadgeCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { personalData } from '../data/portfolioData';
 
@@ -51,8 +51,7 @@ export default function About() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 text-xs font-mono tracking-wider uppercase mb-3 border border-purple-300/30">
-            <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-            ❄️ About Me
+            About Me
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Engineering Web Solutions from <span className="text-gradient">Core to Interface</span>
@@ -107,7 +106,7 @@ export default function About() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-4">
               <span className="text-xs uppercase font-mono tracking-wider text-purple-400 font-semibold">
-                ❄️ Development Philosophy
+                Development Philosophy
               </span>
               <h3 className="text-2xl font-bold text-white mt-2">
                 How I Approach Software Engineering

@@ -51,7 +51,7 @@ export default function Skills() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 text-xs font-mono tracking-wider uppercase mb-3 border border-purple-300/30">
-            ❄️ Technical Stack
+            Technical Stack
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Tools, Frameworks &amp; <span className="text-gradient">Technologies</span>

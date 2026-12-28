@@ -130,7 +130,7 @@ export default function ContactPage() {
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
-            ❄️ Get In Touch
+            Get In Touch
           </div>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
             Let's Build Something <span className="text-gradient">Extraordinary</span>

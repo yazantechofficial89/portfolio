@@ -5,7 +5,6 @@ import {
   Download,
   GraduationCap,
   Calendar,
-  Snowflake,
   Target,
   BrainCircuit,
   MessageSquare,
@@ -77,7 +76,6 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 bg-purple-500/10 text-xs font-mono tracking-wider uppercase mb-3">
-              <Snowflake className="w-3.5 h-3.5 text-purple-400" />
               B.Tech CSE Student &bull; Full-Stack Developer &bull; CampusCrew Ambassador
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight">

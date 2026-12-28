@@ -4,8 +4,7 @@ import {
   Phone,
   MapPin,
   CheckCircle2,
-  Copy,
-  Snowflake
+  Copy
 } from 'lucide-react';
 import { Github, Linkedin, WhatsApp, Instagram } from './Icons';
 import { personalData } from '../data/portfolioData';
@@ -118,8 +117,7 @@ export default function Contact() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 text-xs font-mono tracking-wider uppercase mb-3 border border-purple-300/30">
-            <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-            ❄️ Get In Touch
+            Get In Touch
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Let's Build Something <span className="text-gradient">Extraordinary</span>
@@ -214,7 +212,7 @@ export default function Contact() {
               {/* Social Channels */}
               <div className="mt-8 pt-6 border-t border-purple-300/20">
                 <span className="text-xs font-mono uppercase tracking-wider text-purple-300/85 block mb-3 font-semibold">
-                  ❄️ Find me online
+                  Find me online
                 </span>
                 <div className="flex items-center gap-2.5">
                   <a

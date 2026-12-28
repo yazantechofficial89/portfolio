@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle, GraduationCap, Award, Snowflake } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle, GraduationCap, Award } from 'lucide-react';
 import { experienceData } from '../data/portfolioData';
 
 export default function Experience() {
@@ -10,8 +10,7 @@ export default function Experience() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 text-xs font-mono tracking-wider uppercase mb-3 border border-purple-300/30">
-            <Snowflake className="w-3.5 h-3.5 text-purple-400" />
-            ❄️ Career Journey
+            Career Journey
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Work Experience &amp; <span className="text-gradient">Education</span>

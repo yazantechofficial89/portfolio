@@ -103,7 +103,7 @@ export default function CertificationsPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full liquid-pill text-purple-200 border-purple-300/30 text-xs font-mono tracking-wider uppercase mb-3">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              ❄️ Verified Credentials &amp; Achievements
+              Verified Credentials &amp; Achievements
             </div>
             <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
               Certifications &amp; <span className="text-gradient">Accreditations</span>
