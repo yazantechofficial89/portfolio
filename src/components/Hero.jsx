@@ -232,24 +232,24 @@ export default function Hero() {
                   >
                     {/* Front Face */}
                     <img
-                      src="/yg-logo.png"
+                      src="/yg-logo.jpg"
                       alt="Yazan Gupta (YG) Emblem"
                       loading="eager"
                       fetchPriority="high"
                       style={{ backfaceVisibility: 'hidden' }}
-                      className="w-64 h-48 sm:w-72 sm:h-56 object-contain drop-shadow-[0_8px_30px_rgba(168,85,247,0.6)] drop-shadow-[0_0_24px_rgba(192,132,252,0.45)]"
+                      className="w-64 sm:w-72 aspect-[3/2] object-cover rounded-2xl border border-purple-300/35 shadow-[0_12px_36px_rgba(168,85,247,0.45)]"
                     />
 
                     {/* Back Face (pre-rotated so letters never appear inverted) */}
                     <img
-                      src="/yg-logo.png"
+                      src="/yg-logo.jpg"
                       alt="Yazan Gupta (YG) Emblem Back"
                       loading="eager"
                       style={{
                         backfaceVisibility: 'hidden',
                         transform: 'rotateY(180deg)',
                       }}
-                      className="absolute inset-0 w-64 h-48 sm:w-72 sm:h-56 object-contain drop-shadow-[0_8px_30px_rgba(168,85,247,0.6)] drop-shadow-[0_0_24px_rgba(192,132,252,0.45)]"
+                      className="absolute inset-0 w-64 sm:w-72 aspect-[3/2] object-cover rounded-2xl border border-purple-300/35 shadow-[0_12px_36px_rgba(168,85,247,0.45)]"
                     />
                   </motion.div>
                 </div>
