@@ -224,7 +224,7 @@ export default function Hero() {
                         : {
                             repeat: Infinity,
                             ease: 'linear',
-                            duration: 12,
+                            duration: 24,
                           }
                     }
                     style={{ transformStyle: 'preserve-3d' }}
@@ -232,7 +232,7 @@ export default function Hero() {
                   >
                     {/* Front Face */}
                     <img
-                      src="/yg-logo.jpg?v=20261228"
+                      src="/yg-logo.jpg?v=202612282"
                       alt="Yazan Gupta (YG) Emblem"
                       loading="eager"
                       fetchPriority="high"
@@ -242,7 +242,7 @@ export default function Hero() {
 
                     {/* Back Face (pre-rotated so letters never appear inverted) */}
                     <img
-                      src="/yg-logo.jpg?v=20261228"
+                      src="/yg-logo.jpg?v=202612282"
                       alt="Yazan Gupta (YG) Emblem Back"
                       loading="eager"
                       style={{
