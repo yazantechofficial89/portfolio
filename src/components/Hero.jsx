@@ -232,7 +232,7 @@ export default function Hero() {
                   >
                     {/* Front Face */}
                     <img
-                      src="/yg-logo.jpg"
+                      src="/yg-logo.jpg?v=20261228"
                       alt="Yazan Gupta (YG) Emblem"
                       loading="eager"
                       fetchPriority="high"
@@ -242,7 +242,7 @@ export default function Hero() {
 
                     {/* Back Face (pre-rotated so letters never appear inverted) */}
                     <img
-                      src="/yg-logo.jpg"
+                      src="/yg-logo.jpg?v=20261228"
                       alt="Yazan Gupta (YG) Emblem Back"
                       loading="eager"
                       style={{

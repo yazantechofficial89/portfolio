@@ -46,7 +46,7 @@ export default function Navbar() {
           <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-400 via-fuchsia-300 to-indigo-400 p-[1.5px] shadow-[0_0_24px_rgba(168,85,247,0.4)] group-hover:shadow-[0_0_32px_rgba(192,132,252,0.7)] transition-all">
             <div className="w-full h-full bg-[#030304] rounded-[10px] overflow-hidden flex items-center justify-center transition-colors border border-purple-300/35">
               <img
-                src="/favicon-192x192.png"
+                src="/favicon-192x192.png?v=20261228"
                 alt="YG Logo"
                 className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(192,132,252,0.75)] group-hover:scale-110 transition-transform"
               />

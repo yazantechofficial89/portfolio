@@ -21,7 +21,7 @@ export default function Footer() {
           <Link to="/" className="flex items-center gap-3.5 group">
             <div className="w-12 h-12 rounded-2xl bg-[#030304] border-2 border-purple-400/50 group-hover:border-purple-300 overflow-hidden flex items-center justify-center transition-all shadow-[0_0_20px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_28px_rgba(192,132,252,0.6)] p-0.5">
               <img
-                src="/favicon-192x192.png"
+                src="/favicon-192x192.png?v=20261228"
                 alt="YG Logo"
                 className="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(192,132,252,0.75)] group-hover:scale-110 transition-transform"
               />
