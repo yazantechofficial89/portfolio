@@ -15,7 +15,7 @@ export default function SnowDriftSnowman() {
     dpr: 1,
     binWidth: 5,
     bins: new Float32Array(0),
-    maxDriftHeight: 38,
+    maxDriftHeight: 16,
     // Combined progress: 0..100 builds Snowman 1, 100..200 builds Snowman 2
     progress: 0,
     displayProgress: 0,
@@ -73,7 +73,7 @@ export default function SnowDriftSnowman() {
     for (let b = binIdx - radiusBins; b <= binIdx + radiusBins; b++) {
       if (b >= 0 && b < s.bins.length) {
         const distFactor = 1 - Math.abs(b - binIdx) / (radiusBins + 1);
-        s.bins[b] = Math.max(3, s.bins[b] - distFactor * 4.5);
+        s.bins[b] = Math.max(2, s.bins[b] - distFactor * 2.5);
       }
     }
 
@@ -192,36 +192,36 @@ export default function SnowDriftSnowman() {
 
       for (let i = 0; i < numBins; i++) {
         if (i < s.bins.length && s.bins[i] > 0) {
-          newBins[i] = s.bins[i];
+          newBins[i] = Math.min(s.maxDriftHeight, s.bins[i]);
         } else {
           const x = i * s.binWidth;
           const wave =
-            11 +
-            Math.sin(x * 0.014) * 4.8 +
-            Math.cos(x * 0.038) * 2.6 +
-            Math.sin(x * 0.095) * 1.3;
-          newBins[i] = Math.max(5, wave);
+            6.5 +
+            Math.sin(x * 0.014) * 2.4 +
+            Math.cos(x * 0.038) * 1.2 +
+            Math.sin(x * 0.095) * 0.6;
+          newBins[i] = Math.max(3, Math.min(s.maxDriftHeight, wave));
         }
       }
       s.bins = newBins;
 
       // Ambient snowflakes landing on bottom drift
-      const flakeCount = Math.min(Math.max(Math.floor(s.width / 22), 24), 65);
+      const flakeCount = Math.min(Math.max(Math.floor(s.width / 32), 18), 42);
       s.landingFlakes = Array.from({ length: flakeCount }, () => ({
         x: Math.random() * s.width,
         y: Math.random() * (s.height - 20),
-        radius: Math.random() * 1.6 + 1.0,
-        speedY: Math.random() * 0.75 + 0.45,
+        radius: Math.random() * 1.5 + 0.9,
+        speedY: Math.random() * 0.7 + 0.4,
         swayPhase: Math.random() * Math.PI * 2,
-        alpha: Math.random() * 0.55 + 0.35,
+        alpha: Math.random() * 0.5 + 0.3,
       }));
 
       // Frost grain speckles inside drift
-      s.speckles = Array.from({ length: Math.floor(s.width / 8) }, () => ({
+      s.speckles = Array.from({ length: Math.floor(s.width / 10) }, () => ({
         x: Math.random() * s.width,
-        offsetY: Math.random() * 10 + 2,
-        radius: Math.random() * 1.1 + 0.4,
-        alpha: Math.random() * 0.35 + 0.12,
+        offsetY: Math.random() * 5 + 1.5,
+        radius: Math.random() * 0.9 + 0.35,
+        alpha: Math.random() * 0.3 + 0.1,
       }));
     };
 
@@ -475,7 +475,7 @@ export default function SnowDriftSnowman() {
             const ni = binIdx + k;
             if (ni >= 0 && ni < s.bins.length) {
               const weight = 1 - Math.abs(k) * 0.3;
-              s.bins[ni] = Math.min(s.maxDriftHeight, s.bins[ni] + 0.18 * weight);
+              s.bins[ni] = Math.min(s.maxDriftHeight, s.bins[ni] + 0.05 * weight);
             }
           }
           f.y = -4;
@@ -545,12 +545,12 @@ export default function SnowDriftSnowman() {
 
       // 3. Draw Snowman 1 (progress 0..100) and Snowman 2 (progress 100..200)
       const bin1 = Math.min(s.bins.length - 1, Math.max(0, Math.floor(s.snowman1X / s.binWidth)));
-      const base1Y = s.height - Math.max(8, (s.bins[bin1] || 12) * 0.72);
+      const base1Y = s.height - Math.max(5, (s.bins[bin1] || 7) * 0.72);
       const prog1 = Math.min(100, s.displayProgress);
       drawSnowman(s.snowman1X, base1Y, prog1, s.bounce1Offset, s.wavePhase, 1);
 
       const bin2 = Math.min(s.bins.length - 1, Math.max(0, Math.floor(s.snowman2X / s.binWidth)));
-      const base2Y = s.height - Math.max(8, (s.bins[bin2] || 12) * 0.72);
+      const base2Y = s.height - Math.max(5, (s.bins[bin2] || 7) * 0.72);
       const prog2 = Math.max(0, Math.min(100, s.displayProgress - 100));
       drawSnowman(s.snowman2X, base2Y, prog2, s.bounce2Offset, s.wavePhase, 2);
 
@@ -616,7 +616,7 @@ export default function SnowDriftSnowman() {
             const ni = bIdx + k;
             if (ni >= 0 && ni < s.bins.length) {
               const weight = 1 - Math.abs(k) * 0.22;
-              s.bins[ni] = Math.min(s.maxDriftHeight, s.bins[ni] + 0.9 * weight);
+              s.bins[ni] = Math.min(s.maxDriftHeight, s.bins[ni] + 0.45 * weight);
             }
           }
           s.meltFlakes.splice(i, 1);
@@ -682,7 +682,7 @@ export default function SnowDriftSnowman() {
           }
         }}
         aria-label="Gather fallen snow to build two snowmen"
-        className="absolute bottom-0 inset-x-0 h-12 pointer-events-auto cursor-pointer"
+        className="absolute bottom-0 inset-x-0 h-9 pointer-events-auto cursor-pointer"
       />
 
       {/* Interactive Hit Area Over Built Snowmen */}
