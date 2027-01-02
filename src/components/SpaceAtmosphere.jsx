@@ -436,7 +436,58 @@ export default function SpaceAtmosphere() {
         ctx.restore();
       }
 
-      // 7. Heavy Rain Downpour + Bottom Splash Ripples
+      // 7. Heavy Rain Downpour + Bottom Footer Rainwater Puddles & Splash Ripples
+      const waterCycle = elapsed % 28;
+      const waterLevelFactor =
+        waterCycle >= 1.5 && waterCycle <= 24.5
+          ? smoothstep(1.5, 11.0, waterCycle) * (1 - smoothstep(17.5, 24.5, waterCycle))
+          : 0;
+      const puddleDepth = waterLevelFactor * rainIntensity * 14;
+
+      if (puddleDepth > 0.35) {
+        ctx.save();
+        const step = 18;
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        for (let px = 0; px <= width + step; px += step) {
+          const wave =
+            Math.sin(px * 0.014 + elapsed * 1.4) * 2.2 +
+            Math.cos(px * 0.032 - elapsed * 0.9) * 1.3;
+          const py = height - Math.max(1.5, puddleDepth + wave * waterLevelFactor);
+          ctx.lineTo(px, py);
+        }
+        ctx.lineTo(width, height);
+        ctx.closePath();
+
+        const flashReflect = skyFlashAlpha * 0.55;
+        const waterGrad = ctx.createLinearGradient(0, height - 18, 0, height);
+        waterGrad.addColorStop(
+          0,
+          `rgba(${Math.min(255, 88 + flashReflect * 150)}, ${Math.min(255, 64 + flashReflect * 130)}, ${Math.min(255, 165 + flashReflect * 90)}, ${0.28 * waterLevelFactor})`
+        );
+        waterGrad.addColorStop(
+          1,
+          `rgba(${Math.min(255, 24 + flashReflect * 80)}, ${Math.min(255, 16 + flashReflect * 65)}, ${Math.min(255, 58 + flashReflect * 100)}, ${0.52 * waterLevelFactor})`
+        );
+        ctx.fillStyle = waterGrad;
+        ctx.fill();
+
+        // Glistening top rainwater surface sheen
+        ctx.beginPath();
+        for (let px = 0; px <= width + step; px += step) {
+          const wave =
+            Math.sin(px * 0.014 + elapsed * 1.4) * 2.2 +
+            Math.cos(px * 0.032 - elapsed * 0.9) * 1.3;
+          const py = height - Math.max(1.5, puddleDepth + wave * waterLevelFactor);
+          if (px === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = `rgba(221, 214, 254, ${(0.28 + flashReflect * 0.55) * waterLevelFactor})`;
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (rainIntensity > 0.01) {
         ctx.save();
         ctx.lineCap = 'round';
@@ -445,13 +496,15 @@ export default function SpaceAtmosphere() {
           r.x += r.speedX;
           r.y += r.speedY;
 
-          if (r.y > height + 10) {
-            if (r.isForeground && rainSplashes.length < 48 && Math.random() < 0.45) {
+          const surfaceLine = height - (puddleDepth > 0.35 ? puddleDepth * 0.6 : 0);
+          if (r.y > surfaceLine + 4) {
+            if (r.isForeground && rainSplashes.length < 52 && Math.random() < 0.5) {
               rainSplashes.push({
                 x: r.x,
-                y: height - rand(2, 10),
+                y: puddleDepth > 0.35 ? height - rand(2, Math.max(3, puddleDepth)) : height - rand(2, 8),
                 rx: 2,
-                alpha: 0.42 * rainIntensity,
+                alpha: (puddleDepth > 0.35 ? 0.52 : 0.38) * rainIntensity,
+                inPuddle: puddleDepth > 0.35,
               });
             }
             r.y = -rand(10, 90);
@@ -469,11 +522,11 @@ export default function SpaceAtmosphere() {
           ctx.stroke();
         }
 
-        // Bottom impact splash ripples
+        // Bottom impact splash / expanding puddle ripples
         for (let i = rainSplashes.length - 1; i >= 0; i--) {
           const sp = rainSplashes[i];
-          sp.rx += 0.75;
-          sp.alpha -= 0.032;
+          sp.rx += sp.inPuddle ? 0.9 : 0.75;
+          sp.alpha -= sp.inPuddle ? 0.024 : 0.032;
           if (sp.alpha <= 0) {
             rainSplashes.splice(i, 1);
             continue;
@@ -481,7 +534,11 @@ export default function SpaceAtmosphere() {
           ctx.strokeStyle = `rgba(233, 213, 255, ${sp.alpha})`;
           ctx.lineWidth = 0.9;
           ctx.beginPath();
-          ctx.ellipse(sp.x, sp.y, sp.rx, sp.rx * 0.28, 0, Math.PI, Math.PI * 2);
+          if (sp.inPuddle) {
+            ctx.ellipse(sp.x, sp.y, sp.rx, sp.rx * 0.24, 0, 0, Math.PI * 2);
+          } else {
+            ctx.ellipse(sp.x, sp.y, sp.rx, sp.rx * 0.28, 0, Math.PI, Math.PI * 2);
+          }
           ctx.stroke();
         }
         ctx.restore();
