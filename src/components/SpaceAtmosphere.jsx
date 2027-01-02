@@ -30,16 +30,17 @@ export default function SpaceAtmosphere() {
     let shootingStars = [];
     let cloudClusters = [];
     let raindrops = [];
+    let rainSplashes = [];
     let snowflakes = [];
     let lightningBolts = [];
     let skyFlashAlpha = 0;
 
-    // Cycle timing (~44 seconds total loop)
-    const CYCLE_DURATION = 44;
+    // Cycle timing (300 seconds total: 4+ minutes continuous heavy rain + lightning, plus Space & brief Winter)
+    const CYCLE_DURATION = 300;
     let startTime = performance.now();
     let lastFrameTime = startTime;
-    let nextMeteorAt = 1.4;
-    let nextLightningElapsed = 2.0;
+    let nextMeteorAt = 1.2;
+    let nextLightningElapsed = 1.8;
 
     const rand = (min, max) => Math.random() * (max - min) + min;
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -149,16 +150,22 @@ export default function SpaceAtmosphere() {
         };
       });
 
-      // 3. Raindrops
-      const rainCount = Math.min(Math.max(Math.floor(width / 11), 65), 135);
-      raindrops = Array.from({ length: rainCount }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        len: rand(14, 28),
-        speedY: rand(11, 17),
-        speedX: -2.1,
-        alpha: rand(0.18, 0.46),
-      }));
+      // 3. Heavy Raindrops (foreground & mid-ground streaks)
+      const rainCount = Math.min(Math.max(Math.floor(width / 4.2), 185), 340);
+      raindrops = Array.from({ length: rainCount }, () => {
+        const isForeground = Math.random() < 0.38;
+        return {
+          x: Math.random() * (width + 140),
+          y: Math.random() * height,
+          len: isForeground ? rand(22, 38) : rand(14, 24),
+          speedY: isForeground ? rand(17, 24) : rand(11, 16),
+          speedX: isForeground ? -3.4 : -2.4,
+          lineW: isForeground ? 1.55 : 1.0,
+          alpha: isForeground ? rand(0.32, 0.62) : rand(0.16, 0.34),
+          isForeground,
+        };
+      });
+      rainSplashes = [];
 
       // 4. Occasional winter snowflakes
       const snowCount = Math.min(Math.max(Math.floor(width / 22), 38), 75);
@@ -217,24 +224,25 @@ export default function SpaceAtmosphere() {
         nextMeteorAt = rand(1.0, 2.5);
       }
 
-      // Compute smooth weather phase weights:
-      // 0..11.5s: Clear Space + Shooting Stars (Lightning continuous throughout)
-      // 11.5..24.5s: Clouds gather (11.5->15.5), Rain shower (15.0->21.5, then stops cleanly), Clouds clear (21.5->24.5)
-      // 24.5..32s: Clear Space + Shooting Stars
-      // 32..43s: Gentle Winter Snowfall (32->34.5 fade in, 40.5->43 fade out)
+      // Compute smooth weather phase weights (300s loop):
+      // 0..6s: Cosmic Space + Shooting Stars
+      // 4..260s: Storm clouds gather (4->10s), HEAVY RAIN continues 4+ minutes (8->256s), clouds clear (254->260s)
+      // 260..278s: Clear Cosmic Space + Shooting Stars
+      // 278..298s: Gentle Winter Snowfall
+      // Continuous Lightning strikes throughout the entire cycle!
       const cloudGather =
-        cyclePos >= 11.5 && cyclePos <= 24.5
-          ? smoothstep(11.5, 15.5, cyclePos) * (1 - smoothstep(21.5, 24.5, cyclePos))
+        cyclePos >= 4.0 && cyclePos <= 260.0
+          ? smoothstep(4.0, 10.0, cyclePos) * (1 - smoothstep(254.0, 260.0, cyclePos))
           : 0;
 
       const rainIntensity =
-        cyclePos >= 15.0 && cyclePos <= 21.5
-          ? smoothstep(15.0, 16.6, cyclePos) * (1 - smoothstep(19.8, 21.5, cyclePos))
+        cyclePos >= 8.0 && cyclePos <= 256.0
+          ? smoothstep(8.0, 11.5, cyclePos) * (1 - smoothstep(251.5, 256.0, cyclePos))
           : 0;
 
       const winterIntensity =
-        cyclePos >= 32.0 && cyclePos <= 43.2
-          ? smoothstep(32.0, 34.5, cyclePos) * (1 - smoothstep(40.5, 43.2, cyclePos))
+        cyclePos >= 278.0 && cyclePos <= 298.5
+          ? smoothstep(278.0, 281.0, cyclePos) * (1 - smoothstep(295.0, 298.5, cyclePos))
           : 0;
 
       const isClearSpace = cloudGather < 0.25;
@@ -242,16 +250,16 @@ export default function SpaceAtmosphere() {
       // Spawn periodic shooting stars during clear/winter sky
       if (isClearSpace && cyclePos >= nextMeteorAt) {
         spawnShootingStar();
-        nextMeteorAt = cyclePos + rand(2.2, 4.0);
+        nextMeteorAt = cyclePos + rand(1.8, 3.4);
       }
 
       // Continuous lightning across the entire cosmic/weather cycle
       if (elapsed >= nextLightningElapsed) {
-        const boltX = rand(width * 0.14, width * 0.86);
-        const boltY = rand(48, Math.min(155, height * 0.22));
+        const boltX = rand(width * 0.12, width * 0.88);
+        const boltY = rand(44, Math.min(155, height * 0.22));
         lightningBolts.push(createLightningBolt(boltX, boltY));
-        skyFlashAlpha = rand(0.16, 0.30);
-        nextLightningElapsed = elapsed + rand(2.0, 3.8);
+        skyFlashAlpha = rand(0.18, 0.34);
+        nextLightningElapsed = elapsed + rand(1.6, 3.4);
       }
 
       ctx.clearRect(0, 0, width, height);
@@ -423,7 +431,7 @@ export default function SpaceAtmosphere() {
         ctx.restore();
       }
 
-      // 7. Rain Shower
+      // 7. Heavy Rain Downpour + Bottom Splash Ripples
       if (rainIntensity > 0.01) {
         ctx.save();
         ctx.lineCap = 'round';
@@ -432,22 +440,48 @@ export default function SpaceAtmosphere() {
           r.x += r.speedX;
           r.y += r.speedY;
 
-          if (r.y > height + 20) {
-            r.y = -rand(10, 80);
-            r.x = Math.random() * (width + 120);
+          if (r.y > height + 10) {
+            if (r.isForeground && rainSplashes.length < 48 && Math.random() < 0.45) {
+              rainSplashes.push({
+                x: r.x,
+                y: height - rand(2, 10),
+                rx: 2,
+                alpha: 0.42 * rainIntensity,
+              });
+            }
+            r.y = -rand(10, 90);
+            r.x = Math.random() * (width + 160);
           }
           if (r.x < -30) {
-            r.x = width + 20;
+            r.x = width + 30;
           }
 
-          ctx.strokeStyle = `rgba(196, 181, 253, ${r.alpha * rainIntensity})`;
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = `rgba(216, 180, 254, ${r.alpha * rainIntensity})`;
+          ctx.lineWidth = r.lineW;
           ctx.beginPath();
           ctx.moveTo(r.x, r.y);
-          ctx.lineTo(r.x + r.speedX * 1.1, r.y + r.len);
+          ctx.lineTo(r.x + r.speedX * 1.15, r.y + r.len);
+          ctx.stroke();
+        }
+
+        // Bottom impact splash ripples
+        for (let i = rainSplashes.length - 1; i >= 0; i--) {
+          const sp = rainSplashes[i];
+          sp.rx += 0.75;
+          sp.alpha -= 0.032;
+          if (sp.alpha <= 0) {
+            rainSplashes.splice(i, 1);
+            continue;
+          }
+          ctx.strokeStyle = `rgba(233, 213, 255, ${sp.alpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.ellipse(sp.x, sp.y, sp.rx, sp.rx * 0.28, 0, Math.PI, Math.PI * 2);
           ctx.stroke();
         }
         ctx.restore();
+      } else if (rainSplashes.length > 0) {
+        rainSplashes.length = 0;
       }
 
       // 8. Occasional Gentle Winter Snowfall Phase
