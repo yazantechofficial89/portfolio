@@ -536,27 +536,6 @@ export default function AboutPage() {
                     );
                   })}
                 </div>
-
-                {/* Card Switcher Pills */}
-                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                  {campusCrewCards.map((card, index) => {
-                    const isActive = index === activeCrewCard;
-                    return (
-                      <button
-                        key={card.id}
-                        type="button"
-                        onClick={() => setActiveCrewCard(index)}
-                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer ${
-                          isActive
-                            ? 'bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 text-white border border-purple-200/45 shadow-[0_0_16px_rgba(168,85,247,0.45)]'
-                            : 'liquid-pill text-zinc-300 hover:text-white border-purple-300/25 hover:border-purple-300/50'
-                        }`}
-                      >
-                        {card.label}
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
 
               {/* Right: Ambassador Credentials & Role Details */}

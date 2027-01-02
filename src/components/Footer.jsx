@@ -10,7 +10,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative z-20 bg-[#090612]/95 backdrop-blur-2xl border-t border-purple-300/30 shadow-[0_-15px_40px_rgba(168,85,247,0.12)] pt-12 pb-10">
+    <footer className="relative z-20 bg-transparent border-t border-purple-300/20 pt-12 pb-10">
       {/* Subtle Violet Top Accent Bar */}
       <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-indigo-400 shadow-[0_0_16px_rgba(168,85,247,0.85)]" />
 
@@ -101,21 +101,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom copyright notice */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-300 font-mono gap-3">
+        <div className="pt-6 flex items-center justify-center sm:justify-start text-xs text-zinc-300 font-mono">
           <p className="flex items-center gap-1.5 text-zinc-200">
             <span>&copy; 2026 {personalData.name}. All rights reserved.</span>
           </p>
-          <div className="flex items-center gap-3">
-            <span className="text-purple-300 font-bold">B.Tech CSE '28</span>
-            <span className="text-zinc-600">&bull;</span>
-            <Link
-              to="/analytics"
-              className="inline-flex items-center gap-1.5 text-purple-200 hover:text-white px-2.5 py-1 rounded-md bg-[#140d29] border border-purple-300/30 hover:border-purple-300/60 transition-colors"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Live Analytics</span>
-            </Link>
-          </div>
         </div>
       </div>
     </footer>
