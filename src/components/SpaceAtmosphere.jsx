@@ -224,34 +224,22 @@ export default function SpaceAtmosphere() {
         nextMeteorAt = rand(1.0, 2.5);
       }
 
-      // Compute smooth weather phase weights (300s loop):
-      // 0..6s: Cosmic Space + Shooting Stars
-      // 4..260s: Storm clouds gather (4->10s), HEAVY RAIN continues 4+ minutes (8->256s), clouds clear (254->260s)
-      // 260..278s: Clear Cosmic Space + Shooting Stars
-      // 278..298s: Gentle Winter Snowfall
-      // Continuous Lightning strikes throughout the entire cycle!
-      const cloudGather =
-        cyclePos >= 4.0 && cyclePos <= 260.0
-          ? smoothstep(4.0, 10.0, cyclePos) * (1 - smoothstep(254.0, 260.0, cyclePos))
-          : 0;
-
-      const rainIntensity =
-        cyclePos >= 8.0 && cyclePos <= 256.0
-          ? smoothstep(8.0, 11.5, cyclePos) * (1 - smoothstep(251.5, 256.0, cyclePos))
-          : 0;
+      // Continuous storm clouds & heavy rain across all pages, with continuous cosmic stars,
+      // shooting stars, lightning (1+ min heavy storm burst every loop + continuous flashes), and occasional snow flurries
+      const cloudGather = smoothstep(0.0, 3.5, elapsed);
+      const rainIntensity = smoothstep(0.0, 2.0, elapsed);
 
       const winterIntensity =
         cyclePos >= 278.0 && cyclePos <= 298.5
           ? smoothstep(278.0, 281.0, cyclePos) * (1 - smoothstep(295.0, 298.5, cyclePos))
           : 0;
 
-      const isClearSpace = cloudGather < 0.25;
-      const isHeavyLightning = cyclePos >= 10.0 && cyclePos <= 75.0;
+      const isHeavyLightning = cyclePos >= 5.0 && cyclePos <= 70.0;
 
-      // Spawn periodic shooting stars during clear/winter sky
-      if (isClearSpace && cyclePos >= nextMeteorAt) {
+      // Spawn periodic shooting stars across the starry cosmic sky
+      if (cyclePos >= nextMeteorAt) {
         spawnShootingStar();
-        nextMeteorAt = cyclePos + rand(1.8, 3.4);
+        nextMeteorAt = cyclePos + rand(2.4, 4.5);
       }
 
       // Heavy Lightning (65s continuous rapid multi-bolt storm: 10s..75s) + ambient lightning throughout
