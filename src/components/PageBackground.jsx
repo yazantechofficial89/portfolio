@@ -36,8 +36,8 @@ export default function PageBackground({
     >
       {gradient && (
         <>
-          {/* Vertical Midnight Obsidian Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#05030a]/80 via-[#090514]/70 to-[#05030a]/95" />
+          {/* Vertical Midnight Obsidian Gradient (translucent so SpaceAtmosphere canvas shines through) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#05030a]/45 via-[#090514]/35 to-[#05030a]/60" />
 
           {/* Precision Architectural Dot Grid */}
           <div
