@@ -29,7 +29,7 @@
 
 Official portfolio website of **Yazan Gupta**, Full-Stack Web Developer, Official **CampusCrew Ambassador (UID: 115 530)**, and B.Tech Computer Science & Data Science student at Echelon Institute of Technology (2024–2028). 
 
-Engineered with a **Midnight Violet & Ice Frost** winter aesthetic, dynamic 2D canvas snowfall & interactive snowman physics, and serverless microservices backed by **MongoDB Atlas**.
+Engineered with a **Midnight Obsidian & Violet** glassmorphic design system, Framer Motion micro-interactions, and serverless microservices backed by **MongoDB Atlas**.
 
 ---
 
@@ -44,7 +44,7 @@ Engineered with a **Midnight Violet & Ice Frost** winter aesthetic, dynamic 2D c
 | **Motion & Micro-Interactions** | **Framer Motion 14** (`v14.2.0`) | Smooth spring transitions, scroll reveals, and modal animations |
 | **Backend & Microservices** | **Node.js + Vercel Serverless** | Serverless API routes (`/api/projects`, `/api/download-resume`, etc.) |
 | **Database & Analytics** | **MongoDB Atlas & Mongoose** | Dynamic project caching and live resume download telemetry |
-| **Visual Effects Engine** | **HTML5 2D Canvas** | 60fps multi-layer winter snowfall, aurora mist, and interactive snowman drift physics |
+| **Backdrop & Visual System** | **Precision Obsidian Grid & Glow** | Lightweight layered CSS radial gradients and subtle dot-grid depth with zero layout clutter |
 | **SEO & Standards** | **Schema.org JSON-LD** | Google Knowledge Graph entity mapping and Rich Sitelinks |
 
 ---

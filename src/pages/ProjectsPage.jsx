@@ -87,7 +87,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="pt-28 pb-20 bg-transparent text-zinc-100 min-h-screen relative overflow-hidden">
-      <PageBackground variant="glacier" />
+      <PageBackground variant="indigo" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="max-w-3xl">

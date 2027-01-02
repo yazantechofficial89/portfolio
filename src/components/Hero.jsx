@@ -22,7 +22,7 @@ export default function Hero() {
       particleCount: 90,
       spread: 75,
       origin: { y: 0.65 },
-      colors: ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8', '#2dd4bf', '#818cf8'],
+      colors: ['#a855f7', '#c084fc', '#818cf8', '#34d399', '#ffffff'],
     });
   };
 

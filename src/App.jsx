@@ -5,8 +5,6 @@ import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import VisitorTracker from './components/VisitorTracker';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
-import Snowfall from './components/Snowfall';
-import SnowDriftSnowman from './components/SnowDriftSnowman';
 
 // Eager load Home for instant First Contentful Paint
 import Home from './pages/Home';
@@ -35,9 +33,6 @@ export default function App() {
       <ScrollToTop />
       <VisitorTracker />
       <div className="min-h-screen bg-[#05030a] text-zinc-100 selection:bg-purple-500/35 selection:text-purple-100 flex flex-col justify-between relative overflow-hidden">
-        {/* Continuous Midnight Violet Aurora & 2D Snowfall */}
-        <Snowfall />
-
         <Navbar />
         <main className="flex-1 relative z-10">
           <Suspense fallback={<RouteLoader />}>
@@ -55,7 +50,6 @@ export default function App() {
           </Suspense>
         </main>
         <Footer />
-        <SnowDriftSnowman />
         <FloatingWhatsApp />
       </div>
     </BrowserRouter>

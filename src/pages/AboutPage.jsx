@@ -84,12 +84,14 @@ export default function AboutPage() {
   };
 
   const handleDownload = () => {
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.65 },
-      colors: ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8', '#2dd4bf', '#818cf8'],
-    });
+    if (!shouldReduceMotion) {
+      confetti({
+        particleCount: 80,
+        spread: 70,
+        origin: { y: 0.65 },
+        colors: ['#a855f7', '#c084fc', '#818cf8', '#34d399', '#ffffff'],
+      });
+    }
     trackResumeDownload('about');
   };
 

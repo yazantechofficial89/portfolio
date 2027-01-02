@@ -24,7 +24,7 @@ export default function ExperiencePage() {
       particleCount: 80,
       spread: 70,
       origin: { y: 0.65 },
-      colors: ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8', '#2dd4bf', '#818cf8'],
+      colors: ['#a855f7', '#c084fc', '#818cf8', '#34d399', '#ffffff'],
     });
     trackResumeDownload('experience');
   };
@@ -42,7 +42,7 @@ export default function ExperiencePage() {
 
   return (
     <div className="pt-28 pb-24 relative overflow-hidden bg-transparent text-zinc-100 min-h-screen">
-      <PageBackground variant="frost" />
+      <PageBackground variant="violet" />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 relative z-10">
 
         {/* Header */}

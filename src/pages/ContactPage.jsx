@@ -119,13 +119,13 @@ export default function ContactPage() {
       particleCount: 80,
       spread: 70,
       origin: { y: 0.7 },
-      colors: ['#ffffff', '#e0f2fe', '#7dd3fc', '#38bdf8', '#2dd4bf', '#818cf8'],
+      colors: ['#a855f7', '#c084fc', '#818cf8', '#34d399', '#ffffff'],
     });
   };
 
   return (
     <div className="pt-28 pb-20 bg-transparent text-zinc-100 min-h-screen relative overflow-hidden">
-      <PageBackground variant="frost" />
+      <PageBackground variant="violet" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
