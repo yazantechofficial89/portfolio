@@ -203,6 +203,7 @@ export const experienceData = [
     description: "Serving as an Official CampusCrew Ambassador (UID: 115 530) representing Echelon Institute Of Technology, Faridabad. Connecting students with tech communities, campus programs, and collaborative developer initiatives.",
     highlights: [
       "Official CampusCrew Ambassador (Credential UID: 115 530)",
+      "Finished 2026 ranked #1,146 out of 28,485 campus ambassadors nationwide (Top 5% • #26 in Haryana)",
       "Representing Echelon Institute Of Technology, Faridabad in the CampusCrew network",
       "Onboarding fellow students and organizing peer community engagement initiatives",
     ],

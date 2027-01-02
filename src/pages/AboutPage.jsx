@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   Download,
@@ -18,7 +19,8 @@ import {
   Cpu,
   BadgeCheck,
   ExternalLink,
-  Users
+  Users,
+  Trophy
 } from 'lucide-react';
 import { Github, Linkedin, WhatsApp } from '../components/Icons';
 import { personalData } from '../data/portfolioData';
@@ -57,7 +59,30 @@ const skillsAndStrengths = [
   },
 ];
 
+const campusCrewCards = [
+  {
+    id: 'ambassador-id',
+    label: '01 • Crew Card',
+    src: '/campuscrew-ambassador.jpg',
+    alt: 'Yazan Gupta - CampusCrew Official Ambassador Card (UID: 115 530)',
+  },
+  {
+    id: 'rank-2026',
+    label: '02 • 2026 Rank (#1,146)',
+    src: '/campuscrew-2026-rank.jpg',
+    alt: 'Yazan Gupta - CampusCrew 2026 Year-End Rank #1,146 out of 28,485 (Top 5%, #26 in Haryana)',
+  },
+];
+
 export default function AboutPage() {
+  const [activeCrewCard, setActiveCrewCard] = useState(0);
+  const [isCrewDeckHovered, setIsCrewDeckHovered] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  const cycleCrewCard = () => {
+    setActiveCrewCard((prev) => (prev + 1) % campusCrewCards.length);
+  };
+
   const handleDownload = () => {
     confetti({
       particleCount: 80,
@@ -427,16 +452,108 @@ export default function AboutPage() {
 
           <div className="p-6 sm:p-10 rounded-3xl liquid-glass border border-purple-300/25 shadow-2xl relative overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-              {/* Left: Ambassador Card Visual */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative group w-full max-w-[320px] rounded-2xl overflow-hidden border border-purple-300/30 bg-[#05030a] shadow-[0_0_32px_rgba(168,85,247,0.22)]">
-                  <img
-                    src="/campuscrew-ambassador.jpg"
-                    alt="Yazan Gupta - CampusCrew Official Ambassador Card (UID: 115 530)"
-                    className="w-full h-auto object-cover group-hover:scale-[1.03] transition-transform duration-500"
-                    loading="lazy"
-                    decoding="async"
-                  />
+              {/* Left: Fanned Playing-Card Style Interactive Deck */}
+              <div className="lg:col-span-5 flex flex-col items-center">
+                <div
+                  className="relative w-[248px] sm:w-[276px] aspect-[4/5] my-4 cursor-pointer select-none"
+                  style={{ perspective: 1200 }}
+                  onMouseEnter={() => setIsCrewDeckHovered(true)}
+                  onMouseLeave={() => setIsCrewDeckHovered(false)}
+                  onClick={cycleCrewCard}
+                  role="button"
+                  tabIndex={0}
+                  aria-label="Switch between CampusCrew Ambassador ID card and 2026 Rank card"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      cycleCrewCard();
+                    }
+                  }}
+                >
+                  {campusCrewCards.map((card, index) => {
+                    const isFront = index === activeCrewCard;
+                    const fanOffset = isFront ? 1 : -1;
+
+                    const restRotate = isFront ? 3 : -10;
+                    const hoverRotate = isFront ? 5.5 : -14;
+                    const restX = isFront ? 10 : -22;
+                    const hoverX = isFront ? 16 : -34;
+                    const restY = isFront ? 0 : 8;
+                    const hoverY = isFront ? -6 : 12;
+
+                    return (
+                      <motion.div
+                        key={card.id}
+                        drag={shouldReduceMotion || !isFront ? false : 'x'}
+                        dragConstraints={{ left: 0, right: 0 }}
+                        dragElastic={0.28}
+                        onDragEnd={(_, info) => {
+                          if (Math.abs(info.offset.x) > 45) cycleCrewCard();
+                        }}
+                        initial={false}
+                        animate={{
+                          x: isCrewDeckHovered ? hoverX : restX,
+                          y: isCrewDeckHovered ? hoverY : restY,
+                          rotate: isCrewDeckHovered ? hoverRotate : restRotate,
+                          scale: isFront ? (isCrewDeckHovered ? 1.02 : 1) : 0.93,
+                          opacity: isFront ? 1 : 0.86,
+                        }}
+                        whileTap={shouldReduceMotion ? undefined : { scale: isFront ? 0.98 : 0.91 }}
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : {
+                                type: 'spring',
+                                stiffness: 260,
+                                damping: 21,
+                                mass: 0.9,
+                              }
+                        }
+                        style={{
+                          zIndex: isFront ? 20 : 10,
+                          transformOrigin: fanOffset > 0 ? 'bottom right' : 'bottom left',
+                          translate: '0px',
+                          rotate: '0deg',
+                          scale: 1,
+                        }}
+                        className={`absolute inset-0 rounded-2xl overflow-hidden bg-[#05030a] border transition-colors ${
+                          isFront
+                            ? 'border-purple-300/45 shadow-[0_20px_50px_rgba(168,85,247,0.34)]'
+                            : 'border-purple-300/20 shadow-[0_14px_30px_rgba(2,1,8,0.8)] brightness-90 hover:brightness-100'
+                        }`}
+                      >
+                        <img
+                          src={card.src}
+                          alt={card.alt}
+                          className="w-full h-full object-cover pointer-events-none"
+                          loading="lazy"
+                          decoding="async"
+                          draggable={false}
+                        />
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Card Switcher Pills */}
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                  {campusCrewCards.map((card, index) => {
+                    const isActive = index === activeCrewCard;
+                    return (
+                      <button
+                        key={card.id}
+                        type="button"
+                        onClick={() => setActiveCrewCard(index)}
+                        className={`px-3 py-1.5 rounded-full text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                          isActive
+                            ? 'bg-gradient-to-r from-purple-600 via-violet-500 to-indigo-500 text-white border border-purple-200/45 shadow-[0_0_16px_rgba(168,85,247,0.45)]'
+                            : 'liquid-pill text-zinc-300 hover:text-white border-purple-300/25 hover:border-purple-300/50'
+                        }`}
+                      >
+                        {card.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -450,6 +567,10 @@ export default function AboutPage() {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-pill text-xs font-mono text-purple-200 border-purple-300/30">
                     UID: 115 530
                   </span>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-pill text-xs font-mono font-semibold text-amber-300 border-amber-400/35 bg-amber-500/10">
+                    <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                    Top 5% &bull; 2026
+                  </span>
                 </div>
 
                 <div>
@@ -462,10 +583,10 @@ export default function AboutPage() {
                 </div>
 
                 <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal">
-                  Serving as an official <strong className="text-white">CampusCrew Ambassador</strong>, helping fellow engineering students connect with real-world developer communities, campus initiatives, events, and peer learning programs.
+                  Serving as an official <strong className="text-white">CampusCrew Ambassador</strong>, helping fellow engineering students connect with real-world developer communities, campus initiatives, events, and peer learning programs. Finished 2026 ranked <strong className="text-purple-200 font-mono">#1,146</strong> out of <strong className="text-white font-mono">28,485</strong> ambassadors nationwide (<strong className="text-emerald-300 font-mono">#26 in Haryana</strong>).
                 </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                   <div className="p-3.5 rounded-xl bg-[#0c0818]/85 border border-purple-300/20">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-purple-400 block">
                       Credential UID
@@ -476,10 +597,18 @@ export default function AboutPage() {
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#0c0818]/85 border border-purple-300/20">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-purple-400 block">
-                      Status
+                      2026 Rank
+                    </span>
+                    <span className="text-base font-bold text-purple-200 font-mono mt-0.5 block">
+                      #1,146 <span className="text-xs font-normal text-zinc-400">/ 28,485</span>
+                    </span>
+                  </div>
+                  <div className="p-3.5 rounded-xl bg-[#0c0818]/85 border border-purple-300/20">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-purple-400 block">
+                      Haryana Rank
                     </span>
                     <span className="text-base font-bold text-emerald-400 font-mono mt-0.5 block">
-                      Active &bull; In the Crew
+                      #26 &bull; 40 pts
                     </span>
                   </div>
                 </div>
