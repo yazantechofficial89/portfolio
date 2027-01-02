@@ -246,6 +246,7 @@ export default function SpaceAtmosphere() {
           : 0;
 
       const isClearSpace = cloudGather < 0.25;
+      const isHeavyLightning = cyclePos >= 10.0 && cyclePos <= 75.0;
 
       // Spawn periodic shooting stars during clear/winter sky
       if (isClearSpace && cyclePos >= nextMeteorAt) {
@@ -253,13 +254,16 @@ export default function SpaceAtmosphere() {
         nextMeteorAt = cyclePos + rand(1.8, 3.4);
       }
 
-      // Continuous lightning across the entire cosmic/weather cycle
+      // Heavy Lightning (65s continuous rapid multi-bolt storm: 10s..75s) + ambient lightning throughout
       if (elapsed >= nextLightningElapsed) {
-        const boltX = rand(width * 0.12, width * 0.88);
-        const boltY = rand(44, Math.min(155, height * 0.22));
-        lightningBolts.push(createLightningBolt(boltX, boltY));
-        skyFlashAlpha = rand(0.18, 0.34);
-        nextLightningElapsed = elapsed + rand(1.6, 3.4);
+        const boltCount = isHeavyLightning && Math.random() < 0.45 ? 2 : 1;
+        for (let b = 0; b < boltCount; b++) {
+          const boltX = rand(width * 0.08, width * 0.92);
+          const boltY = rand(36, Math.min(155, height * 0.22));
+          lightningBolts.push(createLightningBolt(boltX, boltY));
+        }
+        skyFlashAlpha = isHeavyLightning ? rand(0.24, 0.44) : rand(0.14, 0.26);
+        nextLightningElapsed = elapsed + (isHeavyLightning ? rand(0.28, 0.82) : rand(1.8, 3.5));
       }
 
       ctx.clearRect(0, 0, width, height);
