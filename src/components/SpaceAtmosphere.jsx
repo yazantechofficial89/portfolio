@@ -34,12 +34,12 @@ export default function SpaceAtmosphere() {
     let lightningBolts = [];
     let skyFlashAlpha = 0;
 
-    // Cycle timing (~46 seconds total loop)
-    const CYCLE_DURATION = 46;
+    // Cycle timing (~44 seconds total loop)
+    const CYCLE_DURATION = 44;
     let startTime = performance.now();
     let lastFrameTime = startTime;
     let nextMeteorAt = 1.4;
-    let nextLightningAt = 16.2;
+    let nextLightningElapsed = 2.0;
 
     const rand = (min, max) => Math.random() * (max - min) + min;
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
@@ -213,29 +213,28 @@ export default function SpaceAtmosphere() {
       const cyclePos = elapsed % CYCLE_DURATION;
       const prevCyclePos = ((elapsed - dt) + CYCLE_DURATION) % CYCLE_DURATION;
       if (cyclePos < prevCyclePos) {
-        // New loop reset periodic timers
+        // New loop reset cycle-relative meteor timer
         nextMeteorAt = rand(1.0, 2.5);
-        nextLightningAt = rand(15.5, 17.2);
       }
 
       // Compute smooth weather phase weights:
-      // 0..12s: Clear Space + Shooting Stars
-      // 11.5..28.5s: Clouds gather (11.5->16.5), Lightning + Rain (15.5->25.5), Clouds clear (25.5->28.5)
-      // 28.5..34s: Clear Space + Shooting Stars
-      // 33.5..45s: Gentle Winter Snowfall (33.5->36 fade in, 42.5->45 fade out)
+      // 0..11.5s: Clear Space + Shooting Stars (Lightning continuous throughout)
+      // 11.5..24.5s: Clouds gather (11.5->15.5), Rain shower (15.0->21.5, then stops cleanly), Clouds clear (21.5->24.5)
+      // 24.5..32s: Clear Space + Shooting Stars
+      // 32..43s: Gentle Winter Snowfall (32->34.5 fade in, 40.5->43 fade out)
       const cloudGather =
-        cyclePos >= 11.5 && cyclePos <= 28.5
-          ? smoothstep(11.5, 16.5, cyclePos) * (1 - smoothstep(25.5, 28.5, cyclePos))
+        cyclePos >= 11.5 && cyclePos <= 24.5
+          ? smoothstep(11.5, 15.5, cyclePos) * (1 - smoothstep(21.5, 24.5, cyclePos))
           : 0;
 
       const rainIntensity =
-        cyclePos >= 15.8 && cyclePos <= 26.2
-          ? smoothstep(15.8, 17.6, cyclePos) * (1 - smoothstep(24.0, 26.2, cyclePos))
+        cyclePos >= 15.0 && cyclePos <= 21.5
+          ? smoothstep(15.0, 16.6, cyclePos) * (1 - smoothstep(19.8, 21.5, cyclePos))
           : 0;
 
       const winterIntensity =
-        cyclePos >= 33.5 && cyclePos <= 45.2
-          ? smoothstep(33.5, 36.0, cyclePos) * (1 - smoothstep(42.5, 45.2, cyclePos))
+        cyclePos >= 32.0 && cyclePos <= 43.2
+          ? smoothstep(32.0, 34.5, cyclePos) * (1 - smoothstep(40.5, 43.2, cyclePos))
           : 0;
 
       const isClearSpace = cloudGather < 0.25;
@@ -243,16 +242,16 @@ export default function SpaceAtmosphere() {
       // Spawn periodic shooting stars during clear/winter sky
       if (isClearSpace && cyclePos >= nextMeteorAt) {
         spawnShootingStar();
-        nextMeteorAt = cyclePos + rand(2.2, 4.2);
+        nextMeteorAt = cyclePos + rand(2.2, 4.0);
       }
 
-      // Spawn lightning bolts while storm clouds are gathered
-      if (cyclePos >= 15.5 && cyclePos <= 24.5 && cyclePos >= nextLightningAt) {
-        const boltX = rand(width * 0.16, width * 0.84);
-        const boltY = rand(55, Math.min(160, height * 0.22));
+      // Continuous lightning across the entire cosmic/weather cycle
+      if (elapsed >= nextLightningElapsed) {
+        const boltX = rand(width * 0.14, width * 0.86);
+        const boltY = rand(48, Math.min(155, height * 0.22));
         lightningBolts.push(createLightningBolt(boltX, boltY));
-        skyFlashAlpha = rand(0.18, 0.34);
-        nextLightningAt = cyclePos + rand(1.9, 3.3);
+        skyFlashAlpha = rand(0.16, 0.30);
+        nextLightningElapsed = elapsed + rand(2.0, 3.8);
       }
 
       ctx.clearRect(0, 0, width, height);
