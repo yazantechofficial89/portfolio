@@ -32,6 +32,7 @@ export default function SpaceAtmosphere() {
     let raindrops = [];
     let rainSplashes = [];
     let snowflakes = [];
+    let fogBanks = [];
     let lightningBolts = [];
     let skyFlashAlpha = 0;
 
@@ -177,6 +178,18 @@ export default function SpaceAtmosphere() {
         swayAmp: rand(0.3, 0.8),
         swayPhase: rand(0, Math.PI * 2),
         alpha: rand(0.3, 0.8),
+      }));
+
+      // 5. Drifting Winter Fog / Mist Banks
+      const fogCount = width < 640 ? 6 : 9;
+      fogBanks = Array.from({ length: fogCount }, (_, idx) => ({
+        x: (width / fogCount) * idx + rand(-60, 60),
+        y: rand(height * 0.48, height * 0.98),
+        rx: rand(width * 0.24, width * 0.42),
+        ry: rand(height * 0.14, height * 0.26),
+        vx: (idx % 2 === 0 ? 1 : -1) * rand(10, 22),
+        bobPhase: rand(0, Math.PI * 2),
+        baseAlpha: rand(0.06, 0.12),
       }));
     };
 
@@ -498,6 +511,45 @@ export default function SpaceAtmosphere() {
           ctx.fill();
         }
         ctx.globalAlpha = 1;
+      }
+
+      // 9. Winter Fog / Mist Veil (periodically swells and thickens every ~26 seconds)
+      const fogWave = Math.pow(0.5 - 0.5 * Math.cos(elapsed * 0.24), 1.35);
+      const fogDensity = Math.min(1, 0.28 + fogWave * 0.65 + winterIntensity * 0.22);
+
+      // Soft horizon mist veil rising gently from the bottom
+      const veilTop = height * (0.46 - fogDensity * 0.14);
+      const veilGrad = ctx.createLinearGradient(0, veilTop, 0, height);
+      const fogFlash = skyFlashAlpha * 0.45;
+      veilGrad.addColorStop(0, 'rgba(203, 213, 225, 0)');
+      veilGrad.addColorStop(0.55, `rgba(216, 212, 248, ${(0.04 + fogFlash * 0.15) * fogDensity})`);
+      veilGrad.addColorStop(1, `rgba(226, 232, 240, ${(0.14 + fogFlash * 0.22) * fogDensity})`);
+      ctx.fillStyle = veilGrad;
+      ctx.fillRect(0, veilTop, width, height - veilTop);
+
+      // Drifting layered fog banks
+      for (let i = 0; i < fogBanks.length; i++) {
+        const fb = fogBanks[i];
+        fb.x += fb.vx * dt;
+        fb.bobPhase += dt * 0.35;
+        if (fb.x - fb.rx > width + 80) fb.x = -fb.rx - 80;
+        if (fb.x + fb.rx < -80) fb.x = width + fb.rx + 80;
+
+        const fy = fb.y + Math.sin(fb.bobPhase) * 14;
+        const fGrad = ctx.createRadialGradient(fb.x, fy, fb.rx * 0.08, fb.x, fy, fb.rx);
+        const bankAlpha = fb.baseAlpha * (0.45 + fogDensity * 1.15);
+        fGrad.addColorStop(0, `rgba(226, 232, 240, ${bankAlpha})`);
+        fGrad.addColorStop(0.5, `rgba(199, 210, 254, ${bankAlpha * 0.55})`);
+        fGrad.addColorStop(1, 'rgba(199, 210, 254, 0)');
+
+        ctx.save();
+        ctx.translate(fb.x, fy);
+        ctx.scale(1, fb.ry / fb.rx);
+        ctx.beginPath();
+        ctx.arc(0, 0, fb.rx, 0, Math.PI * 2);
+        ctx.fillStyle = fGrad;
+        ctx.fill();
+        ctx.restore();
       }
 
       animationFrameId = requestAnimationFrame(render);
